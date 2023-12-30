@@ -4,11 +4,12 @@
 
 //用户调用函数：
 void LCD_Init(void);
-void LCD_ShowChar(unsigned char Line,unsigned char Column,char Char);
-void LCD_ShowString(unsigned char Line,unsigned char Column,char *String);
-void LCD_cmd(unsigned char cmd);
-int LCD_getcur(void);
-void LCD_setcur(int cur);
+void LCD_ShowChar(char theChar);
+void LCD_ShowString(const char *String,...);
+void LCD_cmd(char cmd);
+void LCD_wdata(char data);
+char LCD_getcur(void);
+void LCD_setcur(char cur);
 #endif
 
 
