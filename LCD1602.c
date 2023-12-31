@@ -88,6 +88,8 @@ void LCD_ShowString(const char *String, ...) {
   unsigned char i; // 仅接受127个以内的变量
   va_list ap;
   va_start(ap, String);
+  char value;
+  char out[3];
   for (i = 0; String[i] != '\0'; i++) {
     if (String[i] != '%')
       LCD_ShowChar(String[i]);
@@ -95,6 +97,7 @@ void LCD_ShowString(const char *String, ...) {
       i++;
       switch (String[i]) {
       case 'd': {
+		value = va_arg(ap,char);
 
       }
       }
