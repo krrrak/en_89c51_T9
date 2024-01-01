@@ -2,14 +2,13 @@
 #ifndef __LCD1602_H__
 #define __LCD1602_H__
 
-//用户调用函数：
-void LCD_Init(void);
-void LCD_ShowChar(char theChar);
-void LCD_ShowString(const char *String,...);
-void LCD_cmd(char cmd);
-void LCD_wdata(char dat);
-char LCD_getcur(void);
-void LCD_setcur(char cur);
+#define LCD_DataPort P0
+
+// 用户调用函数：
+ void init(void);
+ void printf(const char *, ...);
+ void cmd(char);
+ void putchar(char);
+ char getcur(void);
+ void setcur(char);
 #endif
-
-

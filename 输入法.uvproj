@@ -384,21 +384,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>头文件</GroupName>
-          <Files>
-            <File>
-              <FileName>REGX52.H</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\REGX52.H</FilePath>
-            </File>
-            <File>
-              <FileName>stdscreen.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\stdscreen.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>LCD1602</GroupName>
           <Files>
             <File>
@@ -425,6 +410,21 @@
               <FileName>Delay.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Delay.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>矩阵键盘</GroupName>
+          <Files>
+            <File>
+              <FileName>matrixKey.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\matrixKey.h</FilePath>
+            </File>
+            <File>
+              <FileName>matrixKey.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\matrixKey.c</FilePath>
             </File>
           </Files>
         </Group>

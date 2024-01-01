@@ -1,5 +1,6 @@
 ".\Objects\main.obj",
 ".\Objects\LCD1602.obj",
-".\Objects\Delay.obj" 
+".\Objects\Delay.obj",
+".\Objects\matrixKey.obj" 
 TO ".\Objects\输入法" 
 PRINT(".\Listings\输入法.m51") RAMSIZE(256) 

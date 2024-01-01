@@ -1,15 +1,20 @@
 #include <REGX52.H>
 #include "Delay.h"
-#include "stdscreen.h"
-//#include "matrixKey.h"
+#include "matrixKey.h"
 #include "LCD1602.h"
 
 int main(void)
 {
-    LCD_Init();
-    LCD_setcur(0x00);
+		int * a;
+		char b;
+		int c;
+    init();
+    setcur(0x0e);
 		//putchar('a');
-    printf("Hello, world");
-	//LCD_ShowString("hello,world%d",123);
-    return 0;
+		//printf("Hello, world%d",sizeof(a));
+		b = getcur();
+		//setcur(0x40);
+	printf("%d",b);
+		//setcur(b);
+		//putchar('x');
 }
