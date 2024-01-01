@@ -1,22 +1,24 @@
+
 #include "LCD1602.h"
 #include "Delay.h"
 #include "stdarg.h"
-#include "stdscreen.h"
 #include <REGX52.H>
-
-// 引脚配置：
-sbit LCD_RS = P2 ^ 6;
-sbit LCD_RW = P2 ^ 5;
-sbit LCD_EN = P2 ^ 7;
+#include "stdscreen.h"
 
 #define LCD_DataPort P0
-
 #define screencmd LCD_cmd
 #define screeninit LCD_init
 #define getcur LCD_getcur
 #define setcur LCD_setcur
 #define putchar LCD_ShowChar
 #define printf LCD_ShowString
+
+// 引脚配置：
+sbit LCD_RS = P2 ^ 6;
+sbit LCD_RW = P2 ^ 5;
+sbit LCD_EN = P2 ^ 7;
+
+
 
 /**
  * @brief  LCD1602写入命令
@@ -34,13 +36,13 @@ void LCD_cmd(char cmd) {
 }
 /**
  * @brief  LCD1602写入数据到DDRAM
- * @param  data
+ * @param  dat
  * @retval 无
  */
-void LCD_wdata(char data) {
+void LCD_wdata(char dat) {
   LCD_RS = 1;
   LCD_RW = 0;
-  LCD_DataPort = data;
+  LCD_DataPort = dat;
   LCD_EN = 1;
   Delay(1);
   LCD_EN = 0;
@@ -85,11 +87,9 @@ void LCD_ShowChar(char theChar) { LCD_wdata(theChar); }
  * @retval 无
  */
 void LCD_ShowString(const char *String, ...) {
-  unsigned char i; // 仅接受127个以内的变量
+  unsigned char i;
   va_list ap;
   va_start(ap, String);
-  char value;
-  char out[3];
   for (i = 0; String[i] != '\0'; i++) {
     if (String[i] != '%')
       LCD_ShowChar(String[i]);
@@ -97,8 +97,16 @@ void LCD_ShowString(const char *String, ...) {
       i++;
       switch (String[i]) {
       case 'd': {
-		value = va_arg(ap,char);
+        //char out[8];
 
+		break;
+      }
+      case 's': {
+        char j;
+        char *str = va_arg(ap, char *);
+        for (j = 0; str[j] != '\0'; j++)
+          LCD_ShowChar(str[j]);
+        break;
       }
       }
     }

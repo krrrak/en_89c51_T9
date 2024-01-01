@@ -1,0 +1,143 @@
+C51 COMPILER V9.59.0.0   LCD1602                                                           01/01/2024 23:24:22 PAGE 1   
+
+
+C51 COMPILER V9.59.0.0, COMPILATION OF MODULE LCD1602
+OBJECT MODULE PLACED IN .\Objects\LCD1602.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE LCD1602.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\L
+                    -CD1602.lst) TABS(2) OBJECT(.\Objects\LCD1602.obj)
+
+line level    source
+
+   1          
+   2          #include "LCD1602.h"
+   3          #include "Delay.h"
+   4          #include "stdarg.h"
+   5          #include <REGX52.H>
+   6          #include "stdscreen.h"
+   7          
+   8          #define LCD_DataPort P0
+   9          #define screencmd LCD_cmd
+  10          #define screeninit LCD_init
+  11          #define getcur LCD_getcur
+  12          #define setcur LCD_setcur
+  13          #define putchar LCD_ShowChar
+  14          #define printf LCD_ShowString
+  15          
+  16          // 引脚配置：
+  17          sbit LCD_RS = P2 ^ 6;
+  18          sbit LCD_RW = P2 ^ 5;
+  19          sbit LCD_EN = P2 ^ 7;
+  20          
+  21          
+  22          
+  23          /**
+  24           * @brief  LCD1602写入命令
+  25           * @param  cmd 八位二进制命令
+  26           * @retval 无
+  27           */
+  28          void LCD_cmd(char cmd) {
+  29   1        LCD_RS = 0;
+  30   1        LCD_RW = 0;
+  31   1        LCD_DataPort = cmd;
+  32   1        LCD_EN = 1;
+  33   1        Delay(1);
+  34   1        LCD_EN = 0;
+  35   1        Delay(1);
+  36   1      }
+  37          /**
+  38           * @brief  LCD1602写入数据到DDRAM
+  39           * @param  dat
+  40           * @retval 无
+  41           */
+  42          void LCD_wdata(char dat) {
+  43   1        LCD_RS = 1;
+  44   1        LCD_RW = 0;
+  45   1        LCD_DataPort = dat;
+  46   1        LCD_EN = 1;
+  47   1        Delay(1);
+  48   1        LCD_EN = 0;
+  49   1        Delay(1);
+  50   1      }
+  51          /**
+  52           * @brief  LCD1602初始化
+  53           * @param  无
+  54           * @retval 无
+C51 COMPILER V9.59.0.0   LCD1602                                                           01/01/2024 23:24:22 PAGE 2   
+
+  55           */
+  56          void LCD_init(void) {
+  57   1        LCD_cmd(0x3c); // 八位数据接口，两行显示，5*10点阵
+  58   1        LCD_cmd(0x0f); // 显示开，光标开，闪烁开
+  59   1        LCD_cmd(0x06); // 数据读写操作后，光标自动加一，画面不动
+  60   1        LCD_cmd(0x01); // 光标复位，清屏
+  61   1      }
+  62          /**
+  63           * @brief  LCD1602读取光标位置
+  64           * @param  无
+  65           * @retval 8位DDRAM地址值
+  66           */
+  67          char LCD_getcur(void) {
+  68   1        LCD_RS = 0;
+  69   1        LCD_RW = 1;
+  70   1        return LCD_DataPort; // 不作忙检测，因为c51太慢了
+  71   1      }
+  72          /**
+  73           * @brief  LCD1602设置光标位置
+  74           * @param  cur 8位光标地址
+  75           * @retval 无
+  76           */
+  77          void LCD_setcur(char cur) { LCD_cmd(0x80 | cur); }
+  78          /**
+  79           * @brief  LCD1602显示字符
+  80           * @param  theChar char类型的字符
+  81           * @retval 无
+  82           */
+  83          void LCD_ShowChar(char theChar) { LCD_wdata(theChar); }
+  84          /**
+  85           * @brief  LCD1602格式化字符串输出简陋实现，无转义字符，变量均假设为8位
+  86           * @param  *String 字符串头指针
+  87           * @retval 无
+  88           */
+  89          void LCD_ShowString(const char *String, ...) {
+  90   1        unsigned char i;
+  91   1        va_list ap;
+  92   1        va_start(ap, String);
+  93   1        for (i = 0; String[i] != '\0'; i++) {
+  94   2          if (String[i] != '%')
+  95   2            LCD_ShowChar(String[i]);
+  96   2          else {
+  97   3            i++;
+  98   3            switch (String[i]) {
+  99   4            case 'd': {
+ 100   5              //char out[8];
+ 101   5      
+ 102   5          break;
+ 103   5            }
+ 104   4            case 's': {
+ 105   5              char j;
+ 106   5              char *str = va_arg(ap, char *);
+ 107   5              for (j = 0; str[j] != '\0'; j++)
+ 108   5                LCD_ShowChar(str[j]);
+ 109   5              break;
+ 110   5            }
+ 111   4            }
+ 112   3          }
+ 113   2        }
+ 114   1        va_end(ap);
+ 115   1      }
+
+C51 COMPILER V9.59.0.0   LCD1602                                                           01/01/2024 23:24:22 PAGE 3   
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    222    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      26
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -4,7 +4,7 @@
 
 void printf(const char * string,...);
 void putchar(char a);
-char getcur(char device);
+char getcur(void);
 void setcur(char cur);
 void screeninit(void);
 void screencmd(char cmd);
