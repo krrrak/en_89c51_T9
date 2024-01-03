@@ -58,9 +58,12 @@ char getcur(void) {
 	char cur;
 	LCD_RS = 0;
   LCD_RW = 1;
+	Delay(1);
 	LCD_EN = 1;
   cur = LCD_DataPort; // 不作忙检测，因为c51太慢了
+	Delay(1);
 	LCD_EN = 0;
+	Delay(1);
 	return cur;
 }
 /**

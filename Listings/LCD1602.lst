@@ -1,4 +1,4 @@
-C51 COMPILER V9.59.0.0   LCD1602                                                           01/02/2024 05:26:35 PAGE 1   
+C51 COMPILER V9.59.0.0   LCD1602                                                           01/03/2024 16:53:16 PAGE 1   
 
 
 C51 COMPILER V9.59.0.0, COMPILATION OF MODULE LCD1602
@@ -36,7 +36,7 @@ line level    source
   26   1      }
   27          /**
   28           * @brief  LCD1602写入数据到DDRAM
-  29           * @param  dat
+  29          * @param  dat 想显示的字符
   30           * @retval 无
   31           */
   32          void putchar(char dat) {
@@ -62,7 +62,7 @@ line level    source
   52          /**
   53           * @brief  LCD1602读取光标位置
   54           * @param  无
-C51 COMPILER V9.59.0.0   LCD1602                                                           01/02/2024 05:26:35 PAGE 2   
+C51 COMPILER V9.59.0.0   LCD1602                                                           01/03/2024 16:53:16 PAGE 2   
 
   55           * @retval 8位DDRAM地址值
   56           */
@@ -70,79 +70,82 @@ line level    source
   58   1        char cur;
   59   1        LCD_RS = 0;
   60   1        LCD_RW = 1;
-  61   1        LCD_EN = 1;
-  62   1        cur = LCD_DataPort; // 不作忙检测，因为c51太慢了
-  63   1        LCD_EN = 0;
-  64   1        return cur;
-  65   1      }
-  66          /**
-  67           * @brief  LCD1602设置光标位置
-  68           * @param  cur 8位光标地址
-  69           * @retval 无
-  70           */
-  71          void setcur(char cur) { cmd(0x80 | cur); }
-  72          
-  73          /**
-  74           * @brief  LCD1602格式化字符串输出简陋实现，无转义字符，变量均假设为8位
-  75           * @param  *String 字符串头指针
-  76           * @retval 无
-  77           */
-  78          void printf(const char *String, ...) {
-  79   1        unsigned char i;
-  80   1        va_list ap;
-  81   1        va_start(ap, String);
-  82   1        for (i = 0; String[i] != '\0'; i++) {
-  83   2          if (String[i] != '%')
-  84   2            putchar(String[i]);
-  85   2          else {
-  86   3            i++;
-  87   3            switch (String[i]) {
-  88   4            case 'd': {
-  89   5              char j;
-  90   5              char out[9];
-  91   5              char value = va_arg(ap, char);
-  92   5              if (value == 0) {
-  93   6                putchar('0');
-  94   6                break;
-  95   6              }
-  96   5              if (value < 0)
-  97   5                putchar('-');
-  98   5              value = abs(value);
-  99   5              for (j = 0; value != 0; ++j) {
- 100   6                out[j] = value % 10;
- 101   6                value /= 10;
- 102   6              }
- 103   5              for (--j; j > -1; --j)
- 104   5                putchar(out[j] + '0');
- 105   5              break;
- 106   5            }
- 107   4            case 's': {
- 108   5              char j;
- 109   5              char *str = va_arg(ap, char *);
- 110   5              for (j = 0; str[j] != '\0'; j++)
- 111   5                putchar(str[j]);
- 112   5              break;
- 113   5            }
- 114   4            case 'c': {
- 115   5              char a = va_arg(ap, char);
- 116   5              putchar(a);
-C51 COMPILER V9.59.0.0   LCD1602                                                           01/02/2024 05:26:35 PAGE 3   
+  61   1        Delay(1);
+  62   1        LCD_EN = 1;
+  63   1        cur = LCD_DataPort; // 不作忙检测，因为c51太慢了
+  64   1        Delay(1);
+  65   1        LCD_EN = 0;
+  66   1        Delay(1);
+  67   1        return cur;
+  68   1      }
+  69          /**
+  70           * @brief  LCD1602设置光标位置
+  71           * @param  cur 8位光标地址
+  72           * @retval 无
+  73           */
+  74          void setcur(char cur) { cmd(0x80 | cur); }
+  75          
+  76          /**
+  77           * @brief  LCD1602格式化字符串输出简陋实现，无转义字符，变量均假设为8位
+  78           * @param  *String 字符串头指针
+  79           * @retval 无
+  80           */
+  81          void printf(const char *String, ...) {
+  82   1        unsigned char i;
+  83   1        va_list ap;
+  84   1        va_start(ap, String);
+  85   1        for (i = 0; String[i] != '\0'; i++) {
+  86   2          if (String[i] != '%')
+  87   2            putchar(String[i]);
+  88   2          else {
+  89   3            i++;
+  90   3            switch (String[i]) {
+  91   4            case 'd': {
+  92   5              char j;
+  93   5              char out[9];
+  94   5              char value = va_arg(ap, char);
+  95   5              if (value == 0) {
+  96   6                putchar('0');
+  97   6                break;
+  98   6              }
+  99   5              if (value < 0)
+ 100   5                putchar('-');
+ 101   5              value = abs(value);
+ 102   5              for (j = 0; value != 0; ++j) {
+ 103   6                out[j] = value % 10;
+ 104   6                value /= 10;
+ 105   6              }
+ 106   5              for (--j; j > -1; --j)
+ 107   5                putchar(out[j] + '0');
+ 108   5              break;
+ 109   5            }
+ 110   4            case 's': {
+ 111   5              char j;
+ 112   5              char *str = va_arg(ap, char *);
+ 113   5              for (j = 0; str[j] != '\0'; j++)
+ 114   5                putchar(str[j]);
+ 115   5              break;
+ 116   5            }
+C51 COMPILER V9.59.0.0   LCD1602                                                           01/03/2024 16:53:16 PAGE 3   
 
- 117   5              break;
- 118   5            }
- 119   4            }
- 120   3          }
- 121   2        }
- 122   1        va_end(ap);
- 123   1      }
+ 117   4            case 'c': {
+ 118   5              char a = va_arg(ap, char);
+ 119   5              putchar(a);
+ 120   5              break;
+ 121   5            }
+ 122   4            }
+ 123   3          }
+ 124   2        }
+ 125   1        va_end(ap);
+ 126   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    404    ----
+   CODE SIZE        =    428    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----
-   DATA SIZE        =   ----      33
+   DATA SIZE        =   ----      34
    IDATA SIZE       =   ----    ----
    BIT SIZE         =   ----    ----
 END OF MODULE INFORMATION.
