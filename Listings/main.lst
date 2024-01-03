@@ -1,4 +1,4 @@
-C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 16:53:15 PAGE 1   
+C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 17:24:51 PAGE 1   
 
 
 C51 COMPILER V9.59.0.0, COMPILATION OF MODULE MAIN
@@ -62,7 +62,7 @@ line level    source
   52   3              T9 = "ABC ";
   53   3            else
   54   3              T9 = "abc ";
-C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 16:53:15 PAGE 2   
+C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 17:24:51 PAGE 2   
 
   55   3            isinT9 = 1;
   56   3            break;
@@ -126,7 +126,7 @@ line level    source
  114   4            }
  115   3            if (iscap)
  116   3              T9 = "JKL ";
-C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 16:53:15 PAGE 3   
+C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 17:24:51 PAGE 3   
 
  117   3            else
  118   3              T9 = "jkl ";
@@ -190,7 +190,7 @@ line level    source
  176   3              T9 = "TUV ";
  177   3            else
  178   3              T9 = "tuv ";
-C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 16:53:15 PAGE 4   
+C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 17:24:51 PAGE 4   
 
  179   3            isinT9 = 1;
  180   3            break;
@@ -235,33 +235,38 @@ line level    source
  219   3            break;
  220   3          case 16: // ●
  221   3            if (isinT9) {
- 222   4              cur++;
- 223   4              isinT9 = 0;
- 224   4            }
- 225   3            break;
- 226   3          }
- 227   2          if (isinT9)
- 228   2            string[cur] = T9[T9choose];
- 229   2          else
- 230   2            T9 = "    ";
- 231   2          init();
- 232   2          printf(string); // 显示第一行
- 233   2          setcur(0x40);
- 234   2          printf("%s   %c%c%c %c 1/1", T9, ' ' + 'N' * isnum, ' ' + 'U' * isnum,
- 235   2                 ' ' + 'M' * isnum,
- 236   2                 'a' - (char)iscap * 32); // 显示第二行：候选字母 数字模式指示
- 237   2                                          // 大小写指示 页面指示:TODO
- 238   2          lastkey = key;
- 239   2          setcur(0x00 + cur);
- 240   2        }
-C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 16:53:15 PAGE 5   
+ 222   4              string[cur] = T9[T9choose];
+ 223   4              cur++;
+ 224   4              isinT9 = 0;
+ 225   4            }
+ 226   3            break;
+ 227   3          }
+ 228   2          if (lastkey != key)
+ 229   2            T9choose = 0;
+ 230   2          if (isinT9) {
+ 231   3              string[cur] = T9[T9choose];           //方向键拉屎:TODO
+ 232   3          } else
+ 233   2            T9 = "    ";
+ 234   2          init();
+ 235   2          printf(string); // 显示第一行
+ 236   2          setcur(0x40);
+ 237   2          printf("%s   %c%c%c %c 1/1", T9, ' ' + 'N' * isnum, ' ' + 'U' * isnum,
+ 238   2                 ' ' + 'M' * isnum,
+ 239   2                 'a' - (char)iscap * 32); // 显示第二行：候选字母 数字模式指示
+ 240   2                                          // 大小写指示 页面指示:TODO
+C51 COMPILER V9.59.0.0   MAIN                                                              01/03/2024 17:24:51 PAGE 5   
 
- 241   1      }
+ 241   2          lastkey = key;
+ 242   2          setcur(0x00 + cur);
+ 243   2          if(isinT9)                      //若在候选模式未确认输入，清空缓冲区写入的候选
+ 244   2            string[cur] = ' ';
+ 245   2        }
+ 246   1      }
 *** WARNING C280 IN LINE 11 OF main.c: 'tmp': unreferenced local variable
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =   1069    ----
+   CODE SIZE        =   1120    ----
    CONSTANT SIZE    =    126    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----

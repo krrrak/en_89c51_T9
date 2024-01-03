@@ -219,14 +219,17 @@ int main(void) {
       break;
     case 16: // ●
       if (isinT9) {
+        string[cur] = T9[T9choose];
         cur++;
         isinT9 = 0;
       }
       break;
     }
-    if (isinT9)
-      string[cur] = T9[T9choose];
-    else
+    if (lastkey != key)
+      T9choose = 0;
+    if (isinT9) {
+        string[cur] = T9[T9choose];           //方向键拉屎:TODO
+    } else
       T9 = "    ";
     init();
     printf(string); // 显示第一行
@@ -237,5 +240,7 @@ int main(void) {
                                     // 大小写指示 页面指示:TODO
     lastkey = key;
     setcur(0x00 + cur);
+    if(isinT9)                      //若在候选模式未确认输入，清空缓冲区写入的候选
+      string[cur] = ' ';
   }
 }
