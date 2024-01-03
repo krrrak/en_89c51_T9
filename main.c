@@ -6,17 +6,30 @@
 
 int main(void) {
   char T9choose;
-  char lastkey = 0;                     // 上次的按键
-  char key;                             // 按键
-  char tmp;                             // 临时变量
+  char lastkey = 0; // 上次的按键
+  char key;         // 按键
+  // char tmp;                             // 临时变量
   char cur = 0x00;                      // 第一行的cur
   bool isnum = 0;                       // 是否数字输入
   bool iscap = 0;                       // 是否大写
   bool isinT9 = 0;                      // 是否在候选词状态
   char string[17] = "                "; // 16个空格,第一行缓冲区
   char *T9;                             // T9候选字符串头
-  init();
-  while (1) {       // 程序开始
+  while (1) {                           // 程序开始
+    if (isinT9) {
+      string[cur] = T9[T9choose];
+    } else
+      T9 = "    ";
+    init();
+
+    printf(string); // 显示第一行
+    setcur(0x40);
+    printf("%s   %c%c%c %c 1/1", T9, ' ' + (char)46 * isnum,
+           ' ' + (char)53 * isnum, ' ' + (char)45 * isnum,
+           'a' - (char)iscap * 32); // 显示第二行：候选字母 数字模式指示
+                                    // 大小写指示 页面指示:TODO
+    lastkey = key;
+    setcur(0x00 + cur);
     key = getkey(); // 显示的时间窗口
     switch (key) {
     case 1: // T9_1
@@ -201,14 +214,18 @@ int main(void) {
       isnum = !isnum;
       if (isinT9) {
         isinT9 = 0;
-        T9[T9choose] = ' ';
+        string[cur] = ' ';
       }
       break;
     case 13: //<-
+      if (isinT9)
+        break;
       if (cur != 0)
         --cur;
       break;
     case 14: //->
+      if (isinT9)
+        break;
       if (cur != 15)
         ++cur;
       break;
@@ -219,28 +236,12 @@ int main(void) {
       break;
     case 16: // ●
       if (isinT9) {
-        string[cur] = T9[T9choose];
-        cur++;
+        ++cur;
         isinT9 = 0;
       }
       break;
     }
     if (lastkey != key)
       T9choose = 0;
-    if (isinT9) {
-        string[cur] = T9[T9choose];           //方向键拉屎:TODO
-    } else
-      T9 = "    ";
-    init();
-    printf(string); // 显示第一行
-    setcur(0x40);
-    printf("%s   %c%c%c %c 1/1", T9, ' ' + 'N' * isnum, ' ' + 'U' * isnum,
-           ' ' + 'M' * isnum,
-           'a' - (char)iscap * 32); // 显示第二行：候选字母 数字模式指示
-                                    // 大小写指示 页面指示:TODO
-    lastkey = key;
-    setcur(0x00 + cur);
-    if(isinT9)                      //若在候选模式未确认输入，清空缓冲区写入的候选
-      string[cur] = ' ';
   }
 }

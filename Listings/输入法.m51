@@ -1,4 +1,4 @@
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    01/03/2024  17:24:51  PAGE 1
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    01/04/2024  00:35:49  PAGE 1
 
 
 BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
@@ -19,7 +19,6 @@ INPUT MODULES INCLUDED:
   C:\KEIL_V5\C51\LIB\C51S.LIB (?C?SCDIV)
   C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
   C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDOPTR)
-  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CSTOPTR)
   C:\KEIL_V5\C51\LIB\C51S.LIB (?C?PLDPTR)
   C:\KEIL_V5\C51\LIB\C51S.LIB (ABS)
   C:\KEIL_V5\C51\LIB\C51S.LIB (?C?PLDIDATA)
@@ -40,27 +39,27 @@ LINK MAP OF MODULE:  .\Objects\输入法 (MAIN)
                     0009H     0017H                  *** GAP ***
             BIT     0020H.0   0000H.3   UNIT         _BIT_GROUP_
                     0020H.3   0000H.5                *** GAP ***
-            DATA    0021H     003AH     UNIT         _DATA_GROUP_
-            IDATA   005BH     0001H     UNIT         ?STACK
+            DATA    0021H     0039H     UNIT         _DATA_GROUP_
+            IDATA   005AH     0001H     UNIT         ?STACK
 
             * * * * * * *   C O D E   M E M O R Y   * * * * * * *
             CODE    0000H     0003H     ABSOLUTE     
                     0003H     07FDH                  *** GAP ***
-            CODE    0800H     0460H     UNIT         ?PR?MAIN?MAIN
-            CODE    0C60H     01C7H     UNIT         ?C?LIB_CODE
-            CODE    0E27H     013EH     UNIT         ?PR?_PRINTF?LCD1602
-            CODE    0F65H     0083H     UNIT         ?PR?GETKEY?MATRIXKEY
-            CODE    0FE8H     007EH     UNIT         ?CO?MAIN
-            CODE    1066H     0023H     UNIT         ?PR?GETCUR?LCD1602
-            CODE    1089H     0018H     UNIT         ?PR?_CMD?LCD1602
-            CODE    10A1H     0018H     UNIT         ?PR?_PUTCHAR?LCD1602
-            CODE    10B9H     0015H     UNIT         ?PR?_DELAY?DELAY
-            CODE    10CEH     0014H     UNIT         ?PR?INIT?LCD1602
-            CODE    10E2H     000CH     UNIT         ?C_C51STARTUP
-            CODE    10EEH     000CH     UNIT         ?PR?_ABS?ABS
-            CODE    10FAH     0007H     UNIT         ?PR?_SETCUR?LCD1602
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 2
+            CODE    0800H     0427H     UNIT         ?PR?MAIN?MAIN
+            CODE    0C27H     01A5H     UNIT         ?C?LIB_CODE
+            CODE    0DCCH     013EH     UNIT         ?PR?_PRINTF?LCD1602
+            CODE    0F0AH     0083H     UNIT         ?PR?GETKEY?MATRIXKEY
+            CODE    0F8DH     007EH     UNIT         ?CO?MAIN
+            CODE    100BH     0023H     UNIT         ?PR?GETCUR?LCD1602
+            CODE    102EH     0018H     UNIT         ?PR?_CMD?LCD1602
+            CODE    1046H     0018H     UNIT         ?PR?_PUTCHAR?LCD1602
+            CODE    105EH     0015H     UNIT         ?PR?_DELAY?DELAY
+            CODE    1073H     0014H     UNIT         ?PR?INIT?LCD1602
+            CODE    1087H     000CH     UNIT         ?C_C51STARTUP
+            CODE    1093H     000CH     UNIT         ?PR?_ABS?ABS
+            CODE    109FH     0007H     UNIT         ?PR?_SETCUR?LCD1602
 
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 2
 
 
 
@@ -74,12 +73,12 @@ SEGMENT                           BIT_GROUP          DATA_GROUP
 ?C_C51STARTUP                  -----    -----      -----    -----
   +--> ?PR?MAIN?MAIN
 
-?PR?MAIN?MAIN                  0020H.0  0000H.3    0021H    0019H
+?PR?MAIN?MAIN                  0020H.0  0000H.3    0021H    0018H
   +--> ?CO?MAIN
   +--> ?PR?INIT?LCD1602
-  +--> ?PR?GETKEY?MATRIXKEY
   +--> ?PR?_PRINTF?LCD1602
   +--> ?PR?_SETCUR?LCD1602
+  +--> ?PR?GETKEY?MATRIXKEY
 
 ?PR?INIT?LCD1602               -----    -----      -----    -----
   +--> ?PR?_CMD?LCD1602
@@ -87,10 +86,7 @@ SEGMENT                           BIT_GROUP          DATA_GROUP
 ?PR?_CMD?LCD1602               -----    -----      -----    -----
   +--> ?PR?_DELAY?DELAY
 
-?PR?GETKEY?MATRIXKEY           -----    -----      003AH    0002H
-  +--> ?PR?_DELAY?DELAY
-
-?PR?_PRINTF?LCD1602            -----    -----      003AH    0021H
+?PR?_PRINTF?LCD1602            -----    -----      0039H    0021H
   +--> ?PR?_PUTCHAR?LCD1602
   +--> ?PR?_ABS?ABS
 
@@ -99,6 +95,9 @@ SEGMENT                           BIT_GROUP          DATA_GROUP
 
 ?PR?_SETCUR?LCD1602            -----    -----      -----    -----
   +--> ?PR?_CMD?LCD1602
+
+?PR?GETKEY?MATRIXKEY           -----    -----      0039H    0002H
+  +--> ?PR?_DELAY?DELAY
 
 
 
@@ -110,22 +109,21 @@ SYMBOL TABLE OF MODULE:  .\Objects\输入法 (MAIN)
   -------         MODULE        MAIN
   C:0000H         SYMBOL        _ICE_DUMMY_
   C:0800H         PUBLIC        main
-  C:1055H         SYMBOL        _?ix1000
+  C:0FFAH         SYMBOL        _?ix1000
   -------         PROC          MAIN
   -------         DO            
   D:0021H         SYMBOL        T9choose
   D:0022H         SYMBOL        lastkey
   D:0023H         SYMBOL        key
-  D:0024H         SYMBOL        tmp
-  D:0025H         SYMBOL        cur
+  D:0024H         SYMBOL        cur
   B:0020H.0       SYMBOL        isnum
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 3
-
-
   B:0020H.1       SYMBOL        iscap
   B:0020H.2       SYMBOL        isinT9
-  D:0026H         SYMBOL        string
-  D:0037H         SYMBOL        T9
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 3
+
+
+  D:0025H         SYMBOL        string
+  D:0036H         SYMBOL        T9
   -------         ENDDO         
   C:0800H         LINE#         7
   C:0800H         LINE#         9
@@ -135,220 +133,220 @@ SYMBOL TABLE OF MODULE:  .\Objects\输入法 (MAIN)
   C:0809H         LINE#         15
   C:080BH         LINE#         16
   C:081CH         LINE#         18
-  C:081FH         LINE#         19
+  C:081CH         LINE#         19
   C:081FH         LINE#         20
-  C:0824H         LINE#         21
-  C:086DH         LINE#         22
-  C:086DH         LINE#         23
-  C:0870H         LINE#         24
-  C:0877H         LINE#         25
-  C:0879H         LINE#         26
-  C:087CH         LINE#         27
-  C:087CH         LINE#         28
-  C:0889H         LINE#         29
-  C:089BH         LINE#         30
-  C:08A0H         LINE#         34
-  C:08A0H         LINE#         35
-  C:08A9H         LINE#         36
-  C:08ABH         LINE#         37
-  C:08AEH         LINE#         38
-  C:08AEH         LINE#         39
-  C:08B1H         LINE#         40
-  C:08B8H         LINE#         41
-  C:08BAH         LINE#         42
-  C:08BDH         LINE#         43
-  C:08BDH         LINE#         44
-  C:08CAH         LINE#         45
-  C:08DCH         LINE#         46
-  C:08E1H         LINE#         48
-  C:08E1H         LINE#         49
-  C:08E4H         LINE#         50
-  C:08E4H         LINE#         51
-  C:08E7H         LINE#         52
-  C:08F2H         LINE#         54
-  C:08FBH         LINE#         55
-  C:08FDH         LINE#         56
-  C:0900H         LINE#         57
-  C:0900H         LINE#         58
-  C:0903H         LINE#         59
-  C:090AH         LINE#         60
-  C:090CH         LINE#         61
-  C:090FH         LINE#         62
-  C:090FH         LINE#         63
-  C:091CH         LINE#         64
-  C:092EH         LINE#         65
-  C:0933H         LINE#         67
-  C:0933H         LINE#         68
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 4
+  C:083AH         LINE#         21
+  C:083CH         LINE#         22
+  C:0845H         LINE#         23
+  C:0848H         LINE#         25
+  C:0851H         LINE#         26
+  C:0856H         LINE#         29
+  C:0899H         LINE#         31
+  C:089CH         LINE#         32
+  C:08A1H         LINE#         33
+  C:08A6H         LINE#         34
+  C:08EFH         LINE#         35
+  C:08EFH         LINE#         36
+  C:08F2H         LINE#         37
+  C:08F9H         LINE#         38
+  C:08FBH         LINE#         39
+  C:08FEH         LINE#         40
+  C:08FEH         LINE#         41
+  C:090BH         LINE#         42
+  C:091DH         LINE#         43
+  C:0922H         LINE#         47
+  C:0922H         LINE#         48
+  C:092BH         LINE#         49
+  C:092DH         LINE#         50
+  C:0930H         LINE#         51
+  C:0930H         LINE#         52
+  C:0933H         LINE#         53
+  C:093AH         LINE#         54
+  C:093CH         LINE#         55
+  C:093FH         LINE#         56
+  C:093FH         LINE#         57
+  C:094CH         LINE#         58
+  C:095EH         LINE#         59
+  C:0963H         LINE#         61
+  C:0963H         LINE#         62
+  C:0966H         LINE#         63
+  C:0966H         LINE#         64
+  C:0969H         LINE#         65
+  C:0974H         LINE#         67
+  C:097DH         LINE#         68
+  C:097FH         LINE#         69
+  C:0982H         LINE#         70
+  C:0982H         LINE#         71
+  C:0985H         LINE#         72
+  C:098CH         LINE#         73
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 4
 
 
-  C:0936H         LINE#         69
-  C:0936H         LINE#         70
-  C:0939H         LINE#         71
-  C:0944H         LINE#         73
-  C:094DH         LINE#         74
-  C:094FH         LINE#         75
-  C:0952H         LINE#         76
-  C:0952H         LINE#         77
-  C:0958H         LINE#         78
-  C:095FH         LINE#         79
-  C:0961H         LINE#         80
-  C:0964H         LINE#         81
-  C:0964H         LINE#         82
-  C:0964H         LINE#         83
-  C:0964H         LINE#         84
-  C:0967H         LINE#         85
-  C:096EH         LINE#         86
-  C:0970H         LINE#         87
-  C:0973H         LINE#         88
-  C:0973H         LINE#         89
-  C:0980H         LINE#         90
-  C:0992H         LINE#         91
-  C:0997H         LINE#         93
-  C:0997H         LINE#         94
-  C:099AH         LINE#         95
-  C:099AH         LINE#         96
-  C:099DH         LINE#         97
-  C:09A8H         LINE#         99
-  C:09B1H         LINE#         100
-  C:09B3H         LINE#         101
-  C:09B6H         LINE#         102
-  C:09B6H         LINE#         103
-  C:09B9H         LINE#         104
-  C:09C0H         LINE#         105
-  C:09C2H         LINE#         106
-  C:09C5H         LINE#         107
-  C:09C5H         LINE#         108
-  C:09D2H         LINE#         109
-  C:09E4H         LINE#         110
-  C:09E9H         LINE#         112
-  C:09E9H         LINE#         113
-  C:09ECH         LINE#         114
-  C:09ECH         LINE#         115
-  C:09EFH         LINE#         116
-  C:09FAH         LINE#         118
-  C:0A03H         LINE#         119
-  C:0A05H         LINE#         120
-  C:0A08H         LINE#         121
-  C:0A08H         LINE#         122
-  C:0A0BH         LINE#         123
-  C:0A12H         LINE#         124
-  C:0A14H         LINE#         125
-  C:0A17H         LINE#         126
-  C:0A17H         LINE#         127
-  C:0A24H         LINE#         128
-  C:0A36H         LINE#         129
-  C:0A3BH         LINE#         131
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 5
+  C:098EH         LINE#         74
+  C:0991H         LINE#         75
+  C:0991H         LINE#         76
+  C:099EH         LINE#         77
+  C:09B0H         LINE#         78
+  C:09B5H         LINE#         80
+  C:09B5H         LINE#         81
+  C:09B8H         LINE#         82
+  C:09B8H         LINE#         83
+  C:09BBH         LINE#         84
+  C:09C6H         LINE#         86
+  C:09CFH         LINE#         87
+  C:09D1H         LINE#         88
+  C:09D4H         LINE#         89
+  C:09D4H         LINE#         90
+  C:09DAH         LINE#         91
+  C:09E1H         LINE#         92
+  C:09E3H         LINE#         93
+  C:09E6H         LINE#         94
+  C:09E6H         LINE#         95
+  C:09E6H         LINE#         96
+  C:09E6H         LINE#         97
+  C:09E9H         LINE#         98
+  C:09F0H         LINE#         99
+  C:09F2H         LINE#         100
+  C:09F5H         LINE#         101
+  C:09F5H         LINE#         102
+  C:0A02H         LINE#         103
+  C:0A14H         LINE#         104
+  C:0A19H         LINE#         106
+  C:0A19H         LINE#         107
+  C:0A1CH         LINE#         108
+  C:0A1CH         LINE#         109
+  C:0A1FH         LINE#         110
+  C:0A2AH         LINE#         112
+  C:0A33H         LINE#         113
+  C:0A35H         LINE#         114
+  C:0A38H         LINE#         115
+  C:0A38H         LINE#         116
+  C:0A3BH         LINE#         117
+  C:0A42H         LINE#         118
+  C:0A44H         LINE#         119
+  C:0A47H         LINE#         120
+  C:0A47H         LINE#         121
+  C:0A54H         LINE#         122
+  C:0A66H         LINE#         123
+  C:0A6BH         LINE#         125
+  C:0A6BH         LINE#         126
+  C:0A6EH         LINE#         127
+  C:0A6EH         LINE#         128
+  C:0A71H         LINE#         129
+  C:0A7CH         LINE#         131
+  C:0A85H         LINE#         132
+  C:0A87H         LINE#         133
+  C:0A8AH         LINE#         134
+  C:0A8AH         LINE#         135
+  C:0A8DH         LINE#         136
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 5
 
 
-  C:0A3BH         LINE#         132
-  C:0A3EH         LINE#         133
-  C:0A3EH         LINE#         134
-  C:0A41H         LINE#         135
-  C:0A4CH         LINE#         137
-  C:0A55H         LINE#         138
-  C:0A57H         LINE#         139
-  C:0A5AH         LINE#         140
-  C:0A5AH         LINE#         141
-  C:0A5CH         LINE#         142
-  C:0A5FH         LINE#         143
-  C:0A5FH         LINE#         144
-  C:0A62H         LINE#         145
-  C:0A69H         LINE#         146
-  C:0A6BH         LINE#         147
-  C:0A6EH         LINE#         148
-  C:0A6EH         LINE#         149
-  C:0A7BH         LINE#         150
-  C:0A8DH         LINE#         151
-  C:0A92H         LINE#         153
-  C:0A92H         LINE#         154
-  C:0A95H         LINE#         155
-  C:0A95H         LINE#         156
-  C:0A98H         LINE#         157
-  C:0AA3H         LINE#         159
-  C:0AACH         LINE#         160
-  C:0AAEH         LINE#         161
-  C:0AB1H         LINE#         162
-  C:0AB1H         LINE#         163
-  C:0AB4H         LINE#         164
-  C:0ABBH         LINE#         165
-  C:0ABDH         LINE#         166
-  C:0AC0H         LINE#         167
-  C:0AC0H         LINE#         168
-  C:0ACDH         LINE#         169
-  C:0ADFH         LINE#         170
-  C:0AE4H         LINE#         172
-  C:0AE4H         LINE#         173
-  C:0AE6H         LINE#         174
-  C:0AE6H         LINE#         175
-  C:0AE9H         LINE#         176
-  C:0AF4H         LINE#         178
-  C:0AFDH         LINE#         179
-  C:0AFFH         LINE#         180
-  C:0B02H         LINE#         181
-  C:0B02H         LINE#         182
-  C:0B05H         LINE#         183
-  C:0B0CH         LINE#         184
-  C:0B0EH         LINE#         185
-  C:0B11H         LINE#         186
-  C:0B11H         LINE#         187
-  C:0B1EH         LINE#         188
-  C:0B30H         LINE#         189
-  C:0B35H         LINE#         191
-  C:0B38H         LINE#         192
-  C:0B3BH         LINE#         193
-  C:0B3BH         LINE#         194
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 6
+  C:0A94H         LINE#         137
+  C:0A96H         LINE#         138
+  C:0A99H         LINE#         139
+  C:0A99H         LINE#         140
+  C:0AA6H         LINE#         141
+  C:0AB8H         LINE#         142
+  C:0ABDH         LINE#         144
+  C:0ABDH         LINE#         145
+  C:0AC0H         LINE#         146
+  C:0AC0H         LINE#         147
+  C:0AC3H         LINE#         148
+  C:0ACEH         LINE#         150
+  C:0AD7H         LINE#         151
+  C:0AD9H         LINE#         152
+  C:0ADCH         LINE#         153
+  C:0ADCH         LINE#         154
+  C:0ADEH         LINE#         155
+  C:0AE1H         LINE#         156
+  C:0AE1H         LINE#         157
+  C:0AE4H         LINE#         158
+  C:0AEBH         LINE#         159
+  C:0AEDH         LINE#         160
+  C:0AF0H         LINE#         161
+  C:0AF0H         LINE#         162
+  C:0AFDH         LINE#         163
+  C:0B0FH         LINE#         164
+  C:0B14H         LINE#         166
+  C:0B14H         LINE#         167
+  C:0B17H         LINE#         168
+  C:0B17H         LINE#         169
+  C:0B1AH         LINE#         170
+  C:0B25H         LINE#         172
+  C:0B2EH         LINE#         173
+  C:0B30H         LINE#         174
+  C:0B33H         LINE#         175
+  C:0B33H         LINE#         176
+  C:0B36H         LINE#         177
+  C:0B3DH         LINE#         178
+  C:0B3FH         LINE#         179
+  C:0B42H         LINE#         180
+  C:0B42H         LINE#         181
+  C:0B4FH         LINE#         182
+  C:0B61H         LINE#         183
+  C:0B66H         LINE#         185
+  C:0B66H         LINE#         186
+  C:0B68H         LINE#         187
+  C:0B68H         LINE#         188
+  C:0B6BH         LINE#         189
+  C:0B76H         LINE#         191
+  C:0B7FH         LINE#         192
+  C:0B81H         LINE#         193
+  C:0B84H         LINE#         194
+  C:0B84H         LINE#         195
+  C:0B87H         LINE#         196
+  C:0B8EH         LINE#         197
+  C:0B90H         LINE#         198
+  C:0B93H         LINE#         199
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 6
 
 
-  C:0B3EH         LINE#         195
-  C:0B49H         LINE#         197
-  C:0B52H         LINE#         198
-  C:0B54H         LINE#         199
-  C:0B56H         LINE#         200
-  C:0B56H         LINE#         201
-  C:0B58H         LINE#         202
-  C:0B5BH         LINE#         203
-  C:0B5DH         LINE#         204
-  C:0B72H         LINE#         205
-  C:0B72H         LINE#         206
-  C:0B74H         LINE#         207
-  C:0B74H         LINE#         208
-  C:0B7DH         LINE#         209
-  C:0B7FH         LINE#         210
-  C:0B81H         LINE#         211
-  C:0B81H         LINE#         212
-  C:0B8EH         LINE#         213
-  C:0B90H         LINE#         214
-  C:0B92H         LINE#         215
-  C:0B92H         LINE#         216
-  C:0B95H         LINE#         217
-  C:0B97H         LINE#         218
-  C:0B9EH         LINE#         219
-  C:0BA0H         LINE#         220
-  C:0BA0H         LINE#         221
-  C:0BA3H         LINE#         222
-  C:0BBEH         LINE#         223
-  C:0BC0H         LINE#         224
-  C:0BC2H         LINE#         225
-  C:0BC2H         LINE#         226
-  C:0BC2H         LINE#         227
-  C:0BC2H         LINE#         228
-  C:0BC8H         LINE#         229
-  C:0BCBH         LINE#         230
-  C:0BCEH         LINE#         231
-  C:0BE9H         LINE#         232
-  C:0BEBH         LINE#         233
-  C:0BF4H         LINE#         234
-  C:0BF7H         LINE#         235
-  C:0C00H         LINE#         236
-  C:0C05H         LINE#         239
-  C:0C48H         LINE#         241
-  C:0C4BH         LINE#         242
-  C:0C50H         LINE#         243
-  C:0C56H         LINE#         244
-  C:0C5DH         LINE#         245
+  C:0B93H         LINE#         200
+  C:0BA0H         LINE#         201
+  C:0BB2H         LINE#         202
+  C:0BB6H         LINE#         204
+  C:0BB9H         LINE#         205
+  C:0BBBH         LINE#         206
+  C:0BBBH         LINE#         207
+  C:0BBEH         LINE#         208
+  C:0BC9H         LINE#         210
+  C:0BD2H         LINE#         211
+  C:0BD4H         LINE#         212
+  C:0BD6H         LINE#         213
+  C:0BD6H         LINE#         214
+  C:0BD8H         LINE#         215
+  C:0BDBH         LINE#         216
+  C:0BDDH         LINE#         217
+  C:0BDDH         LINE#         218
+  C:0BDDH         LINE#         219
+  C:0BDFH         LINE#         220
+  C:0BDFH         LINE#         221
+  C:0BE2H         LINE#         222
+  C:0BE2H         LINE#         223
+  C:0BEBH         LINE#         224
+  C:0BEDH         LINE#         225
+  C:0BEFH         LINE#         226
+  C:0BEFH         LINE#         227
+  C:0BF2H         LINE#         228
+  C:0BF2H         LINE#         229
+  C:0BFFH         LINE#         230
+  C:0C01H         LINE#         231
+  C:0C03H         LINE#         232
+  C:0C03H         LINE#         233
+  C:0C06H         LINE#         234
+  C:0C08H         LINE#         235
+  C:0C0FH         LINE#         236
+  C:0C11H         LINE#         237
+  C:0C11H         LINE#         238
+  C:0C14H         LINE#         239
+  C:0C16H         LINE#         240
+  C:0C18H         LINE#         241
+  C:0C18H         LINE#         242
+  C:0C18H         LINE#         243
+  C:0C18H         LINE#         244
+  C:0C21H         LINE#         245
+  C:0C24H         LINE#         246
   -------         ENDPROC       MAIN
   -------         ENDMOD        MAIN
 
@@ -356,160 +354,160 @@ SYMBOL TABLE OF MODULE:  .\Objects\输入法 (MAIN)
   C:0000H         SYMBOL        _ICE_DUMMY_
   D:0080H         PUBLIC        P0
   D:00A0H         PUBLIC        P2
-  C:1066H         PUBLIC        getcur
-  C:0E27H         PUBLIC        _printf
-  C:10FAH         PUBLIC        _setcur
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 7
+  C:100BH         PUBLIC        getcur
+  C:0DCCH         PUBLIC        _printf
+  C:109FH         PUBLIC        _setcur
+  C:102EH         PUBLIC        _cmd
+  C:1073H         PUBLIC        init
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 7
 
 
-  C:1089H         PUBLIC        _cmd
-  C:10CEH         PUBLIC        init
   B:00A0H.7       PUBLIC        LCD_EN
   B:00A0H.6       PUBLIC        LCD_RS
   B:00A0H.5       PUBLIC        LCD_RW
-  C:10A1H         PUBLIC        _putchar
+  C:1046H         PUBLIC        _putchar
   -------         PROC          _CMD
   D:0007H         SYMBOL        cmd
-  C:1089H         LINE#         18
-  C:1089H         LINE#         19
-  C:108BH         LINE#         20
-  C:108DH         LINE#         21
-  C:108FH         LINE#         22
-  C:1091H         LINE#         23
-  C:1098H         LINE#         24
-  C:109AH         LINE#         25
+  C:102EH         LINE#         18
+  C:102EH         LINE#         19
+  C:1030H         LINE#         20
+  C:1032H         LINE#         21
+  C:1034H         LINE#         22
+  C:1036H         LINE#         23
+  C:103DH         LINE#         24
+  C:103FH         LINE#         25
   -------         ENDPROC       _CMD
   -------         PROC          _PUTCHAR
   D:0007H         SYMBOL        dat
-  C:10A1H         LINE#         32
-  C:10A1H         LINE#         33
-  C:10A3H         LINE#         34
-  C:10A5H         LINE#         35
-  C:10A7H         LINE#         36
-  C:10A9H         LINE#         37
-  C:10B0H         LINE#         38
-  C:10B2H         LINE#         39
+  C:1046H         LINE#         32
+  C:1046H         LINE#         33
+  C:1048H         LINE#         34
+  C:104AH         LINE#         35
+  C:104CH         LINE#         36
+  C:104EH         LINE#         37
+  C:1055H         LINE#         38
+  C:1057H         LINE#         39
   -------         ENDPROC       _PUTCHAR
   -------         PROC          INIT
-  C:10CEH         LINE#         46
-  C:10CEH         LINE#         47
-  C:10D3H         LINE#         48
-  C:10D8H         LINE#         49
-  C:10DDH         LINE#         50
+  C:1073H         LINE#         46
+  C:1073H         LINE#         47
+  C:1078H         LINE#         48
+  C:107DH         LINE#         49
+  C:1082H         LINE#         50
   -------         ENDPROC       INIT
   -------         PROC          GETCUR
   -------         DO            
   D:0008H         SYMBOL        cur
   -------         ENDDO         
-  C:1066H         LINE#         57
-  C:1066H         LINE#         59
-  C:1068H         LINE#         60
-  C:106AH         LINE#         61
-  C:1071H         LINE#         62
-  C:1073H         LINE#         63
-  C:1076H         LINE#         64
-  C:107DH         LINE#         65
-  C:107FH         LINE#         66
-  C:1086H         LINE#         67
-  C:1088H         LINE#         68
+  C:100BH         LINE#         57
+  C:100BH         LINE#         59
+  C:100DH         LINE#         60
+  C:100FH         LINE#         61
+  C:1016H         LINE#         62
+  C:1018H         LINE#         63
+  C:101BH         LINE#         64
+  C:1022H         LINE#         65
+  C:1024H         LINE#         66
+  C:102BH         LINE#         67
+  C:102DH         LINE#         68
   -------         ENDPROC       GETCUR
   -------         PROC          _SETCUR
   D:0007H         SYMBOL        cur
-  C:10FAH         LINE#         74
+  C:109FH         LINE#         74
   -------         ENDPROC       _SETCUR
   -------         PROC          _PRINTF
-  D:003AH         SYMBOL        String
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 8
+  D:0039H         SYMBOL        String
+  -------         DO            
+  D:003CH         SYMBOL        ellipsis_15
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 8
 
 
+  D:004BH         SYMBOL        i
+  D:004CH         SYMBOL        ap
   -------         DO            
-  D:003DH         SYMBOL        ellipsis_15
-  D:004CH         SYMBOL        i
-  D:004DH         SYMBOL        ap
-  -------         DO            
-  D:0050H         SYMBOL        j
-  D:0051H         SYMBOL        out
-  D:005AH         SYMBOL        value
-  D:0050H         SYMBOL        j
-  D:0051H         SYMBOL        str
-  D:0050H         SYMBOL        a
+  D:004FH         SYMBOL        j
+  D:0050H         SYMBOL        out
+  D:0059H         SYMBOL        value
+  D:004FH         SYMBOL        j
+  D:0050H         SYMBOL        str
+  D:004FH         SYMBOL        a
   -------         ENDDO         
   -------         DO            
-  D:0050H         SYMBOL        j
-  D:0051H         SYMBOL        str
-  D:0050H         SYMBOL        a
+  D:004FH         SYMBOL        j
+  D:0050H         SYMBOL        str
+  D:004FH         SYMBOL        a
   -------         ENDDO         
   -------         DO            
-  D:0050H         SYMBOL        a
+  D:004FH         SYMBOL        a
   -------         ENDDO         
   -------         ENDDO         
-  C:0E27H         LINE#         81
-  C:0E2DH         LINE#         84
-  C:0E36H         LINE#         85
-  C:0E4EH         LINE#         86
-  C:0E52H         LINE#         87
-  C:0E55H         LINE#         88
-  C:0E55H         LINE#         89
-  C:0E57H         LINE#         90
-  C:0E7BH         LINE#         91
-  C:0E7BH         LINE#         94
-  C:0E8EH         LINE#         95
-  C:0E95H         LINE#         96
-  C:0E97H         LINE#         97
-  C:0E9AH         LINE#         98
-  C:0E9AH         LINE#         99
-  C:0EA7H         LINE#         100
-  C:0EACH         LINE#         101
-  C:0EB8H         LINE#         102
-  C:0EC4H         LINE#         103
-  C:0ED5H         LINE#         104
-  C:0EDFH         LINE#         105
-  C:0EE3H         LINE#         106
-  C:0EF7H         LINE#         107
-  C:0F06H         LINE#         108
-  C:0F06H         LINE#         109
-  C:0F06H         LINE#         110
-  C:0F06H         LINE#         112
-  C:0F1FH         LINE#         113
-  C:0F38H         LINE#         114
-  C:0F3FH         LINE#         115
-  C:0F3FH         LINE#         116
-  C:0F3FH         LINE#         117
-  C:0F3FH         LINE#         118
-  C:0F52H         LINE#         119
-  C:0F56H         LINE#         120
-  C:0F56H         LINE#         121
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 9
+  C:0DCCH         LINE#         81
+  C:0DD2H         LINE#         84
+  C:0DDBH         LINE#         85
+  C:0DF3H         LINE#         86
+  C:0DF7H         LINE#         87
+  C:0DFAH         LINE#         88
+  C:0DFAH         LINE#         89
+  C:0DFCH         LINE#         90
+  C:0E20H         LINE#         91
+  C:0E20H         LINE#         94
+  C:0E33H         LINE#         95
+  C:0E3AH         LINE#         96
+  C:0E3CH         LINE#         97
+  C:0E3FH         LINE#         98
+  C:0E3FH         LINE#         99
+  C:0E4CH         LINE#         100
+  C:0E51H         LINE#         101
+  C:0E5DH         LINE#         102
+  C:0E69H         LINE#         103
+  C:0E7AH         LINE#         104
+  C:0E84H         LINE#         105
+  C:0E88H         LINE#         106
+  C:0E9CH         LINE#         107
+  C:0EABH         LINE#         108
+  C:0EABH         LINE#         109
+  C:0EABH         LINE#         110
+  C:0EABH         LINE#         112
+  C:0EC4H         LINE#         113
+  C:0EDDH         LINE#         114
+  C:0EE4H         LINE#         115
+  C:0EE4H         LINE#         116
+  C:0EE4H         LINE#         117
+  C:0EE4H         LINE#         118
+  C:0EF7H         LINE#         119
+  C:0EFBH         LINE#         120
+  C:0EFBH         LINE#         121
+  C:0EFBH         LINE#         122
+  C:0EFBH         LINE#         123
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 9
 
 
-  C:0F56H         LINE#         122
-  C:0F56H         LINE#         123
-  C:0F56H         LINE#         124
-  C:0F5BH         LINE#         125
-  C:0F64H         LINE#         126
+  C:0EFBH         LINE#         124
+  C:0F00H         LINE#         125
+  C:0F09H         LINE#         126
   -------         ENDPROC       _PRINTF
   -------         ENDMOD        LCD1602
 
   -------         MODULE        DELAY
   C:0000H         SYMBOL        _ICE_DUMMY_
-  C:10B9H         PUBLIC        _Delay
+  C:105EH         PUBLIC        _Delay
   -------         PROC          _DELAY
   D:0006H         SYMBOL        xms
   -------         DO            
   D:0005H         SYMBOL        i
   D:0004H         SYMBOL        j
   -------         ENDDO         
-  C:10B9H         LINE#         2
-  C:10B9H         LINE#         3
-  C:10B9H         LINE#         5
-  C:10C3H         LINE#         6
-  C:10C3H         LINE#         7
-  C:10C5H         LINE#         8
-  C:10C7H         LINE#         10
-  C:10C7H         LINE#         11
-  C:10C9H         LINE#         12
-  C:10CBH         LINE#         13
-  C:10CDH         LINE#         14
+  C:105EH         LINE#         2
+  C:105EH         LINE#         3
+  C:105EH         LINE#         5
+  C:1068H         LINE#         6
+  C:1068H         LINE#         7
+  C:106AH         LINE#         8
+  C:106CH         LINE#         10
+  C:106CH         LINE#         11
+  C:106EH         LINE#         12
+  C:1070H         LINE#         13
+  C:1072H         LINE#         14
   -------         ENDPROC       _DELAY
   -------         ENDMOD        DELAY
 
@@ -517,7 +515,7 @@ SYMBOL TABLE OF MODULE:  .\Objects\输入法 (MAIN)
   C:0000H         SYMBOL        _ICE_DUMMY_
   D:0090H         PUBLIC        P1
   D:00B0H         PUBLIC        P3
-  C:0F65H         PUBLIC        getkey
+  C:0F0AH         PUBLIC        getkey
   D:00A8H         PUBLIC        IE
   D:00B8H         PUBLIC        IP
   D:0098H         PUBLIC        SCON
@@ -526,113 +524,109 @@ SYMBOL TABLE OF MODULE:  .\Objects\输入法 (MAIN)
   D:00D0H         PUBLIC        PSW
   -------         PROC          GETKEY
   -------         DO            
-  D:003AH         SYMBOL        a
-  D:003BH         SYMBOL        keyvalue
+  D:0039H         SYMBOL        a
+  D:003AH         SYMBOL        keyvalue
   -------         ENDDO         
-  C:0F65H         LINE#         9
-  C:0F65H         LINE#         12
-  C:0F68H         LINE#         13
-  C:0F68H         LINE#         14
-  C:0F6FH         LINE#         15
-  C:0F76H         LINE#         16
-  C:0F7DH         LINE#         17
-  C:0F8FH         LINE#         18
-  C:0F8FH         LINE#         19
-  C:0F92H         LINE#         20
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 10
+  C:0F0AH         LINE#         9
+  C:0F0AH         LINE#         12
+  C:0F0DH         LINE#         13
+  C:0F0DH         LINE#         14
+  C:0F14H         LINE#         15
+  C:0F1BH         LINE#         16
+  C:0F22H         LINE#         17
+  C:0F34H         LINE#         18
+  C:0F34H         LINE#         19
+  C:0F37H         LINE#         20
+  C:0F39H         LINE#         21
+  C:0F39H         LINE#         22
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 10
 
 
-  C:0F94H         LINE#         21
-  C:0F94H         LINE#         22
-  C:0F97H         LINE#         23
-  C:0F99H         LINE#         24
-  C:0F99H         LINE#         25
-  C:0F9CH         LINE#         26
-  C:0F9EH         LINE#         27
-  C:0F9EH         LINE#         28
-  C:0FA1H         LINE#         29
-  C:0FA1H         LINE#         30
-  C:0FA1H         LINE#         31
-  C:0FA4H         LINE#         32
-  C:0FB3H         LINE#         33
-  C:0FB3H         LINE#         34
-  C:0FB3H         LINE#         35
-  C:0FB3H         LINE#         36
-  C:0FB5H         LINE#         37
-  C:0FB7H         LINE#         38
-  C:0FB7H         LINE#         39
-  C:0FB9H         LINE#         40
-  C:0FBBH         LINE#         41
-  C:0FBBH         LINE#         42
-  C:0FC1H         LINE#         43
-  C:0FC1H         LINE#         44
-  C:0FC1H         LINE#         45
-  C:0FC1H         LINE#         46
-  C:0FC1H         LINE#         47
-  C:0FC1H         LINE#         48
-  C:0FC1H         LINE#         49
-  C:0FDAH         LINE#         50
-  C:0FDAH         LINE#         51
-  C:0FE1H         LINE#         52
-  C:0FE3H         LINE#         53
-  C:0FE5H         LINE#         54
-  C:0FE7H         LINE#         55
+  C:0F3CH         LINE#         23
+  C:0F3EH         LINE#         24
+  C:0F3EH         LINE#         25
+  C:0F41H         LINE#         26
+  C:0F43H         LINE#         27
+  C:0F43H         LINE#         28
+  C:0F46H         LINE#         29
+  C:0F46H         LINE#         30
+  C:0F46H         LINE#         31
+  C:0F49H         LINE#         32
+  C:0F58H         LINE#         33
+  C:0F58H         LINE#         34
+  C:0F58H         LINE#         35
+  C:0F58H         LINE#         36
+  C:0F5AH         LINE#         37
+  C:0F5CH         LINE#         38
+  C:0F5CH         LINE#         39
+  C:0F5EH         LINE#         40
+  C:0F60H         LINE#         41
+  C:0F60H         LINE#         42
+  C:0F66H         LINE#         43
+  C:0F66H         LINE#         44
+  C:0F66H         LINE#         45
+  C:0F66H         LINE#         46
+  C:0F66H         LINE#         47
+  C:0F66H         LINE#         48
+  C:0F66H         LINE#         49
+  C:0F7FH         LINE#         50
+  C:0F7FH         LINE#         51
+  C:0F86H         LINE#         52
+  C:0F88H         LINE#         53
+  C:0F8AH         LINE#         54
+  C:0F8CH         LINE#         55
   -------         ENDPROC       GETKEY
   -------         ENDMOD        MATRIXKEY
 
   -------         MODULE        ?C?COPY
-  C:0D30H         PUBLIC        ?C?COPY
+  C:0CF7H         PUBLIC        ?C?COPY
   -------         ENDMOD        ?C?COPY
 
   -------         MODULE        ?C?SCDIV
-  C:0D56H         PUBLIC        ?C?SCDIV
+  C:0D1DH         PUBLIC        ?C?SCDIV
   -------         ENDMOD        ?C?SCDIV
 
   -------         MODULE        ?C?CLDPTR
-  C:0D78H         PUBLIC        ?C?CLDPTR
+  C:0D3FH         PUBLIC        ?C?CLDPTR
   -------         ENDMOD        ?C?CLDPTR
 
   -------         MODULE        ?C?CLDOPTR
-  C:0D91H         PUBLIC        ?C?CLDOPTR
+  C:0D58H         PUBLIC        ?C?CLDOPTR
   -------         ENDMOD        ?C?CLDOPTR
 
-  -------         MODULE        ?C?CSTOPTR
-  C:0DBEH         PUBLIC        ?C?CSTOPTR
-  -------         ENDMOD        ?C?CSTOPTR
-BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/03/2024  17:24:51  PAGE 11
-
-
-
   -------         MODULE        ?C?PLDPTR
-  C:0DE0H         PUBLIC        ?C?PLDPTR
+  C:0D85H         PUBLIC        ?C?PLDPTR
   -------         ENDMOD        ?C?PLDPTR
 
   -------         MODULE        ABS
-  C:10EEH         PUBLIC        _ABS
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  01/04/2024  00:35:49  PAGE 11
+
+
+  C:1093H         PUBLIC        _ABS
   -------         ENDMOD        ABS
 
   -------         MODULE        ?C?PLDIDATA
-  C:0E00H         PUBLIC        ?C?PLDIDATA
+  C:0DA5H         PUBLIC        ?C?PLDIDATA
   -------         ENDMOD        ?C?PLDIDATA
 
   -------         MODULE        ?C?PLDXDATA
-  C:0E09H         PUBLIC        ?C?PLDXDATA
+  C:0DAEH         PUBLIC        ?C?PLDXDATA
   -------         ENDMOD        ?C?PLDXDATA
 
   -------         MODULE        ?C?PLDPDATA
-  C:0E12H         PUBLIC        ?C?PLDPDATA
+  C:0DB7H         PUBLIC        ?C?PLDPDATA
   -------         ENDMOD        ?C?PLDPDATA
 
   -------         MODULE        ?C?PLDCODE
-  C:0E1BH         PUBLIC        ?C?PLDCODE
+  C:0DC0H         PUBLIC        ?C?PLDCODE
   -------         ENDMOD        ?C?PLDCODE
 
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?GETCUR?LCD1602
 
 ******************************************************************************
-* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0722H BYTE (89%) *
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 06E9H BYTE (86%) *
 ******************************************************************************
 
-Program Size: data=68.3 xdata=0 code=2308
+Program Size: data=67.3 xdata=0 code=2217
 LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)
