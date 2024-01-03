@@ -21,7 +21,6 @@ int main(void) {
     } else
       T9 = "    ";
     init();
-
     printf(string); // 显示第一行
     setcur(0x40);
     printf("%s   %c%c%c %c 1/1", T9, ' ' + (char)46 * isnum,
@@ -31,6 +30,7 @@ int main(void) {
     lastkey = key;
     setcur(0x00 + cur);
     key = getkey(); // 显示的时间窗口
+  switchbegin:
     switch (key) {
     case 1: // T9_1
       if (isnum) {
@@ -54,18 +54,17 @@ int main(void) {
         ++cur;
         break;
       }
-      if (lastkey == 2) {
-        if (T9choose < 2)
-          ++T9choose;
-        else
-          T9choose = 0;
-        break;
-      }
       if (iscap)
         T9 = "ABC ";
       else
         T9 = "abc ";
       isinT9 = 1;
+      if (lastkey == 2) {
+        if (T9choose < 2)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 3: // T9_3
       if (isnum) {
@@ -73,18 +72,17 @@ int main(void) {
         ++cur;
         break;
       }
-      if (lastkey == 3) {
-        if (T9choose < 2)
-          ++T9choose;
-        else
-          T9choose = 0;
-        break;
-      }
       if (iscap)
         T9 = "DEF ";
       else
         T9 = "def ";
       isinT9 = 1;
+      if (lastkey == 3) {
+        if (T9choose < 2)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 4: // TODO
       if (isnum) {
@@ -99,18 +97,17 @@ int main(void) {
         ++cur;
         break;
       }
-      if (lastkey == 5) {
-        if (T9choose < 2)
-          ++T9choose;
-        else
-          T9choose = 0;
-        break;
-      }
       if (iscap)
         T9 = "GHI ";
       else
         T9 = "ghi ";
       isinT9 = 1;
+      if (lastkey == 5) {
+        if (T9choose < 2)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 6: // T9_5
       if (isnum) {
@@ -118,18 +115,17 @@ int main(void) {
         ++cur;
         break;
       }
-      if (lastkey == 6) {
-        if (T9choose < 2)
-          ++T9choose;
-        else
-          T9choose = 0;
-        break;
-      }
       if (iscap)
         T9 = "JKL ";
       else
         T9 = "jkl ";
       isinT9 = 1;
+      if (lastkey == 6) {
+        if (T9choose < 2)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 7: // T9_6
       if (isnum) {
@@ -137,33 +133,30 @@ int main(void) {
         ++cur;
         break;
       }
-      if (lastkey == 7) {
-        if (T9choose < 2)
-          ++T9choose;
-        else
-          T9choose = 0;
-        break;
-      }
       if (iscap)
         T9 = "MNO ";
       else
         T9 = "mno ";
       isinT9 = 1;
+      if (lastkey == 7) {
+        if (T9choose < 2)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 8: // capslock
       iscap = !iscap;
-      break;
+      if (isinT9) {
+        --T9choose;
+        key = lastkey;
+        goto switchbegin;
+      } else
+        break;
     case 9: // T9_7
       if (isnum) {
         string[cur] = '7';
         ++cur;
-        break;
-      }
-      if (lastkey == 9) {
-        if (T9choose < 3)
-          ++T9choose;
-        else
-          T9choose = 0;
         break;
       }
       if (iscap)
@@ -171,6 +164,12 @@ int main(void) {
       else
         T9 = "pqrs";
       isinT9 = 1;
+      if (lastkey == 9) {
+        if (T9choose < 3)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 10: // T9_8
       if (isnum) {
@@ -178,18 +177,17 @@ int main(void) {
         ++cur;
         break;
       }
-      if (lastkey == 10) {
-        if (T9choose < 2)
-          ++T9choose;
-        else
-          T9choose = 0;
-        break;
-      }
       if (iscap)
         T9 = "TUV ";
       else
         T9 = "tuv ";
       isinT9 = 1;
+      if (lastkey == 10) {
+        if (T9choose < 2)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 11: // T9_9
       if (isnum) {
@@ -197,18 +195,17 @@ int main(void) {
         ++cur;
         break;
       }
-      if (lastkey == 11) {
-        if (T9choose < 3)
-          ++T9choose;
-        else
-          T9choose = 0;
-        break;
-      }
       if (iscap)
         T9 = "WXYZ";
       else
         T9 = "wxyz";
       isinT9 = 1;
+      if (lastkey == 11) {
+        if (T9choose < 3)
+          ++T9choose;
+        else
+          T9choose = 0;
+      }
       break;
     case 12: // NUM
       isnum = !isnum;
