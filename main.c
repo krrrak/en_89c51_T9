@@ -7,7 +7,7 @@
 #define bool bit bdata
 #define MAXPAGENUM 4
 
-/*鏈表單元 大小：3+17+3=23字节；51单片机*/
+/*鏈表單元*/
 
 typedef struct page {
   struct page *last;
@@ -26,7 +26,8 @@ int main(void) {
   char T9choose;
   char lastkey = 0; // 上次的按键
   char key;         // 按键值
-  // char tmp;                             // 临时变量
+  char pagenum = 1; // 总页数
+  //  char tmp;                             // 临时变量
   char cur = 0;    // 第一行屏幕的cur
   char vircur = 0; // 第一行全文的cur
   bool isnum = 0;  // 是否数字输入
@@ -45,10 +46,11 @@ int main(void) {
     init();
     printf(pages->string); // 显示第一行
     setcur(0x40);
-    printf("%s   %c%c%c %c 1/1", T9, ' ' + (char)46 * isnum,
+    printf("%s   %c%c%c %c %d/%d", T9, ' ' + (char)46 * isnum,
            ' ' + (char)53 * isnum, ' ' + (char)45 * isnum,
-           'a' - (char)iscap * 32); // 显示第二行：候选字母 数字模式指示
-                                    // 大小写指示 页面指示:TODO
+           'a' - (char)iscap * 32, vircur / (char)16 + 1,
+           pagenum); // 显示第二行：候选字母 数字模式指示
+                     // 大小写指示 当前页/总页
     lastkey = key;
     setcur(0x00 + cur);
     key = getkey(); // 显示的时间窗口
@@ -57,6 +59,7 @@ int main(void) {
     case 1: // T9_1
       if (isnum) {
         pages->string[cur] = '1';
+        ++vircur;
         ++cur;
         break;
       }
@@ -73,6 +76,7 @@ int main(void) {
     case 2: // T9_2
       if (isnum) {
         pages->string[cur] = '2';
+        ++vircur;
         ++cur;
         break;
       }
@@ -91,6 +95,7 @@ int main(void) {
     case 3: // T9_3
       if (isnum) {
         pages->string[cur] = '3';
+        ++vircur;
         ++cur;
         break;
       }
@@ -109,6 +114,7 @@ int main(void) {
     case 4: // TODO
       if (isnum) {
         pages->string[cur] = '0';
+        ++vircur;
         ++cur;
         break;
       }
@@ -116,6 +122,7 @@ int main(void) {
     case 5: // T9_4
       if (isnum) {
         pages->string[cur] = '4';
+        ++vircur;
         ++cur;
         break;
       }
@@ -134,6 +141,7 @@ int main(void) {
     case 6: // T9_5
       if (isnum) {
         pages->string[cur] = '5';
+        ++vircur;
         ++cur;
         break;
       }
@@ -152,6 +160,7 @@ int main(void) {
     case 7: // T9_6
       if (isnum) {
         pages->string[cur] = '6';
+        ++vircur;
         ++cur;
         break;
       }
@@ -178,6 +187,7 @@ int main(void) {
     case 9: // T9_7
       if (isnum) {
         pages->string[cur] = '7';
+        ++vircur;
         ++cur;
         break;
       }
@@ -196,6 +206,7 @@ int main(void) {
     case 10: // T9_8
       if (isnum) {
         pages->string[cur] = '8';
+        ++vircur;
         ++cur;
         break;
       }
@@ -214,6 +225,7 @@ int main(void) {
     case 11: // T9_9
       if (isnum) {
         pages->string[cur] = '9';
+        ++vircur;
         ++cur;
         break;
       }
@@ -241,16 +253,20 @@ int main(void) {
         key = lastkey;
         break;
       }
-      if (cur != 0)
+      if (vircur != 0) {
+        --vircur;
         --cur;
+      }
       break;
     case 14: //->
       if (isinT9) {
         key = lastkey;
         break;
       }
-      if (cur != 15)
+      if (vircur < MAXPAGENUM * 16) {
+        ++vircur;
         ++cur;
+      }
       break;
     case 15: // ×
       if (isinT9)
@@ -259,6 +275,7 @@ int main(void) {
       break;
     case 16: // ●
       if (isinT9) {
+        ++vircur;
         ++cur;
         isinT9 = 0;
       }
@@ -266,6 +283,13 @@ int main(void) {
     }
     if (lastkey != key)
       T9choose = 0;
+    if (cur > 15) {
+      pages->next = newpage(pages);
+      pages = pages->next;++ pagenum;
+    }
+    if (cur < 0 && vircur != 0)
+      pages = pages->last;
+    cur = vircur % 16;
   }
 }
 page *newpage(page *lastpage) {
