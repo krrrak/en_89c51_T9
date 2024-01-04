@@ -1,15 +1,15 @@
 #include "Delay.h"
 #include <reg52.h>
-#define GPIO_KEY  P1
+#define GPIO_KEY P1
 /**
  * @brief  矩阵键盘读取按键键码
  * @param  无
  * @retval KeyNumber 按下按键的键码值
  */
 char getkey() {
-	char a;
+  char a;
   char keyvalue;
-	GPIO_KEY=0x0f;
+  GPIO_KEY = 0x0f;
   while (1) {
     if (GPIO_KEY != 0x0f) {
       Delay(20);
@@ -46,10 +46,10 @@ char getkey() {
       }
     }
   }
-	while((a<50)&&(GPIO_KEY!=0xf0))//松手检测
-	{
-		Delay(100);
-		a++;
-	}
+  while ((a < 50) && (GPIO_KEY != 0xf0)) // 松手检测
+  {
+    Delay(100);
+    a++;
+  }
   return keyvalue;
 }

@@ -215,14 +215,18 @@ int main(void) {
       }
       break;
     case 13: //<-
-      if (isinT9)
+      if (isinT9) {
+        key = lastkey;
         break;
+      }
       if (cur != 0)
         --cur;
       break;
     case 14: //->
-      if (isinT9)
+      if (isinT9) {
+        key = lastkey;
         break;
+      }
       if (cur != 15)
         ++cur;
       break;

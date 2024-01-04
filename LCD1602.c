@@ -1,9 +1,9 @@
 
 #include "LCD1602.h"
 #include "Delay.h"
+#include <REGX52.H>
 #include <math.h>
 #include <stdarg.h>
-#include <REGX52.H>
 
 // 引脚配置：
 sbit LCD_RS = P2 ^ 6;
@@ -26,7 +26,7 @@ void cmd(char cmd) {
 }
 /**
  * @brief  LCD1602写入数据到DDRAM
-* @param  dat	想显示的字符
+ * @param  dat	想显示的字符
  * @retval 无
  */
 void putchar(char dat) {
@@ -55,16 +55,13 @@ void init(void) {
  * @retval 8位DDRAM地址值
  */
 char getcur(void) {
-	char cur;
-	LCD_RS = 0;
+  char cur;
+  LCD_RS = 0;
   LCD_RW = 1;
-	Delay(1);
-	LCD_EN = 1;
+  LCD_EN = 1;
   cur = LCD_DataPort; // 不作忙检测，因为c51太慢了
-	Delay(1);
-	LCD_EN = 0;
-	Delay(1);
-	return cur;
+  LCD_EN = 0;
+  return cur;
 }
 /**
  * @brief  LCD1602设置光标位置
