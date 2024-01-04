@@ -2,26 +2,48 @@
 #include "LCD1602.h"
 #include "matrixKey.h"
 #include <REGX52.H>
-#define bool bit
+#include <stdlib.h>
+#include <string.h>
+#define bool bit bdata
+#define MAXPAGENUM 4
+
+/*鏈表單元 大小：3+17+3=23字节；51单片机*/
+
+typedef struct page {
+  struct page *last;
+  char string[17];
+  struct page *next;
+} page;
+
+/*申請新鏈表節點*/
+page *newpage(page *lastpage);
 
 int main(void) {
+  xdata char pool
+      [MAXPAGENUM *
+       sizeof(
+           page)]; // 用於動態分配内存空間的池，MAXPAGENUM個page類型的大小，設置在擴展RAM
   char T9choose;
   char lastkey = 0; // 上次的按键
-  char key;         // 按键
+  char key;         // 按键值
   // char tmp;                             // 临时变量
-  char cur = 0x00;                      // 第一行的cur
-  bool isnum = 0;                       // 是否数字输入
-  bool iscap = 0;                       // 是否大写
-  bool isinT9 = 0;                      // 是否在候选词状态
-  char string[17] = "                "; // 16个空格,第一行缓冲区
-  char *T9;                             // T9候选字符串头
-  while (1) {                           // 程序开始
+  char cur = 0;    // 第一行屏幕的cur
+  char vircur = 0; // 第一行全文的cur
+  bool isnum = 0;  // 是否数字输入
+  bool iscap = 0;  // 是否大写
+  bool isinT9 = 0; // 是否在候选词状态
+  // char string[17] = "                "; // 16个空格,第一行缓冲区
+  page *pages = newpage(NULL); // 頭節點 or 鏈表初始化
+
+  char *T9; // T9候选字符串头
+  init_mempool(pool, sizeof(pool));
+  while (1) { // 程序开始
     if (isinT9) {
-      string[cur] = T9[T9choose];
+      pages->string[cur] = T9[T9choose];
     } else
       T9 = "    ";
     init();
-    printf(string); // 显示第一行
+    printf(pages->string); // 显示第一行
     setcur(0x40);
     printf("%s   %c%c%c %c 1/1", T9, ' ' + (char)46 * isnum,
            ' ' + (char)53 * isnum, ' ' + (char)45 * isnum,
@@ -34,7 +56,7 @@ int main(void) {
     switch (key) {
     case 1: // T9_1
       if (isnum) {
-        string[cur] = '1';
+        pages->string[cur] = '1';
         ++cur;
         break;
       }
@@ -50,7 +72,7 @@ int main(void) {
       break;
     case 2: // T9_2
       if (isnum) {
-        string[cur] = '2';
+        pages->string[cur] = '2';
         ++cur;
         break;
       }
@@ -68,7 +90,7 @@ int main(void) {
       break;
     case 3: // T9_3
       if (isnum) {
-        string[cur] = '3';
+        pages->string[cur] = '3';
         ++cur;
         break;
       }
@@ -86,14 +108,14 @@ int main(void) {
       break;
     case 4: // TODO
       if (isnum) {
-        string[cur] = '0';
+        pages->string[cur] = '0';
         ++cur;
         break;
       }
       break;
     case 5: // T9_4
       if (isnum) {
-        string[cur] = '4';
+        pages->string[cur] = '4';
         ++cur;
         break;
       }
@@ -111,7 +133,7 @@ int main(void) {
       break;
     case 6: // T9_5
       if (isnum) {
-        string[cur] = '5';
+        pages->string[cur] = '5';
         ++cur;
         break;
       }
@@ -129,7 +151,7 @@ int main(void) {
       break;
     case 7: // T9_6
       if (isnum) {
-        string[cur] = '6';
+        pages->string[cur] = '6';
         ++cur;
         break;
       }
@@ -150,12 +172,12 @@ int main(void) {
       if (isinT9) {
         --T9choose;
         key = lastkey;
-        goto switchbegin;
+        goto switchbegin; // 弄不掉的goto
       } else
         break;
     case 9: // T9_7
       if (isnum) {
-        string[cur] = '7';
+        pages->string[cur] = '7';
         ++cur;
         break;
       }
@@ -173,7 +195,7 @@ int main(void) {
       break;
     case 10: // T9_8
       if (isnum) {
-        string[cur] = '8';
+        pages->string[cur] = '8';
         ++cur;
         break;
       }
@@ -191,7 +213,7 @@ int main(void) {
       break;
     case 11: // T9_9
       if (isnum) {
-        string[cur] = '9';
+        pages->string[cur] = '9';
         ++cur;
         break;
       }
@@ -211,7 +233,7 @@ int main(void) {
       isnum = !isnum;
       if (isinT9) {
         isinT9 = 0;
-        string[cur] = ' ';
+        pages->string[cur] = ' ';
       }
       break;
     case 13: //<-
@@ -233,7 +255,7 @@ int main(void) {
     case 15: // ×
       if (isinT9)
         isinT9 = 0;
-      string[cur] = ' ';
+      pages->string[cur] = ' ';
       break;
     case 16: // ●
       if (isinT9) {
@@ -246,3 +268,15 @@ int main(void) {
       T9choose = 0;
   }
 }
+page *newpage(page *lastpage) {
+  page *this = (page *)malloc(sizeof(page));
+  (*this).last = lastpage; // same as this->last
+  strcpy((*this).string, "                ");
+  this->next = NULL;
+  return this;
+}
+
+/*链表增长
+ * page->next = newpage(pages);
+ * pages = pages -> next；
+ */

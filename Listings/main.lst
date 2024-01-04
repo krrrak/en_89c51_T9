@@ -1,4 +1,4 @@
-C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 00:39:27 PAGE 1   
+C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 06:05:04 PAGE 1   
 
 
 C51 COMPILER V9.59.0.0, COMPILATION OF MODULE MAIN
@@ -12,266 +12,295 @@ line level    source
    2          #include "LCD1602.h"
    3          #include "matrixKey.h"
    4          #include <REGX52.H>
-   5          #define bool bit
-   6          
-   7          int main(void) {
-   8   1        char T9choose;
-   9   1        char lastkey = 0; // 上次的按键
-  10   1        char key;         // 按键
-  11   1        // char tmp;                             // 临时变量
-  12   1        char cur = 0x00;                      // 第一行的cur
-  13   1        bool isnum = 0;                       // 是否数字输入
-  14   1        bool iscap = 0;                       // 是否大写
-  15   1        bool isinT9 = 0;                      // 是否在候选词状态
-  16   1        char string[17] = "                "; // 16个空格,第一行缓冲区
-  17   1        char *T9;                             // T9候选字符串头
-  18   1        while (1) {                           // 程序开始
-  19   2          if (isinT9) {
-  20   3            string[cur] = T9[T9choose];
-  21   3          } else
-  22   2            T9 = "    ";
-  23   2          init();
-  24   2          printf(string); // 显示第一行
-  25   2          setcur(0x40);
-  26   2          printf("%s   %c%c%c %c 1/1", T9, ' ' + (char)46 * isnum,
-  27   2                 ' ' + (char)53 * isnum, ' ' + (char)45 * isnum,
-  28   2                 'a' - (char)iscap * 32); // 显示第二行：候选字母 数字模式指示
-  29   2                                          // 大小写指示 页面指示:TODO
-  30   2          lastkey = key;
-  31   2          setcur(0x00 + cur);
-  32   2          key = getkey(); // 显示的时间窗口
-  33   2        switchbegin:
-  34   2          switch (key) {
-  35   3          case 1: // T9_1
-  36   3            if (isnum) {
-  37   4              string[cur] = '1';
-  38   4              ++cur;
-  39   4              break;
-  40   4            }
-  41   3            if (lastkey == 1) {
-  42   4              if (T9choose < 3)
-  43   4                ++T9choose;
-  44   4              else
-  45   4                T9choose = 0;
-  46   4              break;
-  47   4            }
-  48   3            T9 = ",.?!";
-  49   3            isinT9 = 1;
-  50   3            break;
-  51   3          case 2: // T9_2
-  52   3            if (isnum) {
-  53   4              string[cur] = '2';
-  54   4              ++cur;
-C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 00:39:27 PAGE 2   
+   5          #include <stdlib.h>
+   6          #include <string.h>
+   7          #define bool bit bdata
+   8          #define MAXPAGENUM 4
+   9          
+  10          /*鏈表單元*/
+  11          typedef struct page {
+  12            struct page *last;
+  13            char string[17];
+  14            struct page *next;
+  15          } page;
+  16          
+  17          /*申請新鏈表節點*/
+  18          page *newpage(page *lastpage);
+  19          
+  20          int main(void) {
+  21   1        xdata char pool
+  22   1            [MAXPAGENUM *
+  23   1             sizeof(
+  24   1                 page)]; // 用於動態分配内存空間的池，MAXPAGENUM個page類型的大小，設置在�
+             -��展RAM
+  25   1        char T9choose;
+  26   1        char lastkey = 0; // 上次的按键
+  27   1        char key;         // 按键值
+  28   1        // char tmp;                             // 临时变量
+  29   1        char cur = 0;    // 第一行屏幕的cur
+  30   1        char vircur = 0; // 第一行全文的cur
+  31   1        bool isnum = 0;  // 是否数字输入
+  32   1        bool iscap = 0;  // 是否大写
+  33   1        bool isinT9 = 0; // 是否在候选词状态
+  34   1        // char string[17] = "                "; // 16个空格,第一行缓冲区
+  35   1        page *pages = newpage(NULL); // 頭節點 or 鏈表初始化
+  36   1      
+  37   1        char *T9; // T9候选字符串头
+  38   1        init_mempool(pool, sizeof(pool));
+  39   1        while (1) { // 程序开始
+  40   2          if (isinT9) {
+  41   3            pages->string[cur] = T9[T9choose];
+  42   3          } else
+  43   2            T9 = "    ";
+  44   2          init();
+  45   2          printf(pages->string); // 显示第一行
+  46   2          setcur(0x40);
+  47   2          printf("%s   %c%c%c %c 1/1", T9, ' ' + (char)46 * isnum,
+  48   2                 ' ' + (char)53 * isnum, ' ' + (char)45 * isnum,
+  49   2                 'a' - (char)iscap * 32); // 显示第二行：候选字母 数字模式指示
+  50   2                                          // 大小写指示 页面指示:TODO
+  51   2          lastkey = key;
+  52   2          setcur(0x00 + cur);
+  53   2          key = getkey(); // 显示的时间窗口
+C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 06:05:04 PAGE 2   
 
-  55   4              break;
-  56   4            }
-  57   3            if (iscap)
-  58   3              T9 = "ABC ";
-  59   3            else
-  60   3              T9 = "abc ";
-  61   3            isinT9 = 1;
-  62   3            if (lastkey == 2) {
-  63   4              if (T9choose < 2)
+  54   2        switchbegin:
+  55   2          switch (key) {
+  56   3          case 1: // T9_1
+  57   3            if (isnum) {
+  58   4              pages->string[cur] = '1';
+  59   4              ++cur;
+  60   4              break;
+  61   4            }
+  62   3            if (lastkey == 1) {
+  63   4              if (T9choose < 3)
   64   4                ++T9choose;
   65   4              else
   66   4                T9choose = 0;
-  67   4            }
-  68   3            break;
-  69   3          case 3: // T9_3
-  70   3            if (isnum) {
-  71   4              string[cur] = '3';
-  72   4              ++cur;
-  73   4              break;
-  74   4            }
-  75   3            if (iscap)
-  76   3              T9 = "DEF ";
-  77   3            else
-  78   3              T9 = "def ";
-  79   3            isinT9 = 1;
-  80   3            if (lastkey == 3) {
-  81   4              if (T9choose < 2)
-  82   4                ++T9choose;
-  83   4              else
-  84   4                T9choose = 0;
-  85   4            }
-  86   3            break;
-  87   3          case 4: // TODO
-  88   3            if (isnum) {
-  89   4              string[cur] = '0';
-  90   4              ++cur;
-  91   4              break;
-  92   4            }
-  93   3            break;
-  94   3          case 5: // T9_4
-  95   3            if (isnum) {
-  96   4              string[cur] = '4';
-  97   4              ++cur;
-  98   4              break;
-  99   4            }
- 100   3            if (iscap)
- 101   3              T9 = "GHI ";
- 102   3            else
- 103   3              T9 = "ghi ";
- 104   3            isinT9 = 1;
- 105   3            if (lastkey == 5) {
- 106   4              if (T9choose < 2)
- 107   4                ++T9choose;
- 108   4              else
- 109   4                T9choose = 0;
- 110   4            }
- 111   3            break;
- 112   3          case 6: // T9_5
- 113   3            if (isnum) {
- 114   4              string[cur] = '5';
- 115   4              ++cur;
- 116   4              break;
-C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 00:39:27 PAGE 3   
+  67   4              break;
+  68   4            }
+  69   3            T9 = ",.?!";
+  70   3            isinT9 = 1;
+  71   3            break;
+  72   3          case 2: // T9_2
+  73   3            if (isnum) {
+  74   4              pages->string[cur] = '2';
+  75   4              ++cur;
+  76   4              break;
+  77   4            }
+  78   3            if (iscap)
+  79   3              T9 = "ABC ";
+  80   3            else
+  81   3              T9 = "abc ";
+  82   3            isinT9 = 1;
+  83   3            if (lastkey == 2) {
+  84   4              if (T9choose < 2)
+  85   4                ++T9choose;
+  86   4              else
+  87   4                T9choose = 0;
+  88   4            }
+  89   3            break;
+  90   3          case 3: // T9_3
+  91   3            if (isnum) {
+  92   4              pages->string[cur] = '3';
+  93   4              ++cur;
+  94   4              break;
+  95   4            }
+  96   3            if (iscap)
+  97   3              T9 = "DEF ";
+  98   3            else
+  99   3              T9 = "def ";
+ 100   3            isinT9 = 1;
+ 101   3            if (lastkey == 3) {
+ 102   4              if (T9choose < 2)
+ 103   4                ++T9choose;
+ 104   4              else
+ 105   4                T9choose = 0;
+ 106   4            }
+ 107   3            break;
+ 108   3          case 4: // TODO
+ 109   3            if (isnum) {
+ 110   4              pages->string[cur] = '0';
+ 111   4              ++cur;
+ 112   4              break;
+ 113   4            }
+ 114   3            break;
+ 115   3          case 5: // T9_4
+C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 06:05:04 PAGE 3   
 
- 117   4            }
- 118   3            if (iscap)
- 119   3              T9 = "JKL ";
- 120   3            else
- 121   3              T9 = "jkl ";
- 122   3            isinT9 = 1;
- 123   3            if (lastkey == 6) {
- 124   4              if (T9choose < 2)
- 125   4                ++T9choose;
- 126   4              else
- 127   4                T9choose = 0;
- 128   4            }
- 129   3            break;
- 130   3          case 7: // T9_6
- 131   3            if (isnum) {
- 132   4              string[cur] = '6';
- 133   4              ++cur;
- 134   4              break;
- 135   4            }
- 136   3            if (iscap)
- 137   3              T9 = "MNO ";
- 138   3            else
- 139   3              T9 = "mno ";
- 140   3            isinT9 = 1;
- 141   3            if (lastkey == 7) {
- 142   4              if (T9choose < 2)
- 143   4                ++T9choose;
- 144   4              else
- 145   4                T9choose = 0;
- 146   4            }
- 147   3            break;
- 148   3          case 8: // capslock
- 149   3            iscap = !iscap;
- 150   3            if (isinT9) {
- 151   4              --T9choose;
- 152   4              key = lastkey;
- 153   4              goto switchbegin;
- 154   4            } else
- 155   3              break;
- 156   3          case 9: // T9_7
- 157   3            if (isnum) {
- 158   4              string[cur] = '7';
- 159   4              ++cur;
- 160   4              break;
- 161   4            }
- 162   3            if (iscap)
- 163   3              T9 = "PQRS";
- 164   3            else
- 165   3              T9 = "pqrs";
- 166   3            isinT9 = 1;
- 167   3            if (lastkey == 9) {
- 168   4              if (T9choose < 3)
- 169   4                ++T9choose;
- 170   4              else
- 171   4                T9choose = 0;
- 172   4            }
- 173   3            break;
- 174   3          case 10: // T9_8
- 175   3            if (isnum) {
- 176   4              string[cur] = '8';
- 177   4              ++cur;
- 178   4              break;
-C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 00:39:27 PAGE 4   
+ 116   3            if (isnum) {
+ 117   4              pages->string[cur] = '4';
+ 118   4              ++cur;
+ 119   4              break;
+ 120   4            }
+ 121   3            if (iscap)
+ 122   3              T9 = "GHI ";
+ 123   3            else
+ 124   3              T9 = "ghi ";
+ 125   3            isinT9 = 1;
+ 126   3            if (lastkey == 5) {
+ 127   4              if (T9choose < 2)
+ 128   4                ++T9choose;
+ 129   4              else
+ 130   4                T9choose = 0;
+ 131   4            }
+ 132   3            break;
+ 133   3          case 6: // T9_5
+ 134   3            if (isnum) {
+ 135   4              pages->string[cur] = '5';
+ 136   4              ++cur;
+ 137   4              break;
+ 138   4            }
+ 139   3            if (iscap)
+ 140   3              T9 = "JKL ";
+ 141   3            else
+ 142   3              T9 = "jkl ";
+ 143   3            isinT9 = 1;
+ 144   3            if (lastkey == 6) {
+ 145   4              if (T9choose < 2)
+ 146   4                ++T9choose;
+ 147   4              else
+ 148   4                T9choose = 0;
+ 149   4            }
+ 150   3            break;
+ 151   3          case 7: // T9_6
+ 152   3            if (isnum) {
+ 153   4              pages->string[cur] = '6';
+ 154   4              ++cur;
+ 155   4              break;
+ 156   4            }
+ 157   3            if (iscap)
+ 158   3              T9 = "MNO ";
+ 159   3            else
+ 160   3              T9 = "mno ";
+ 161   3            isinT9 = 1;
+ 162   3            if (lastkey == 7) {
+ 163   4              if (T9choose < 2)
+ 164   4                ++T9choose;
+ 165   4              else
+ 166   4                T9choose = 0;
+ 167   4            }
+ 168   3            break;
+ 169   3          case 8: // capslock
+ 170   3            iscap = !iscap;
+ 171   3            if (isinT9) {
+ 172   4              --T9choose;
+ 173   4              key = lastkey;
+ 174   4              goto switchbegin; // 弄不掉的goto
+ 175   4            } else
+ 176   3              break;
+ 177   3          case 9: // T9_7
+C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 06:05:04 PAGE 4   
 
- 179   4            }
- 180   3            if (iscap)
- 181   3              T9 = "TUV ";
- 182   3            else
- 183   3              T9 = "tuv ";
- 184   3            isinT9 = 1;
- 185   3            if (lastkey == 10) {
- 186   4              if (T9choose < 2)
- 187   4                ++T9choose;
- 188   4              else
- 189   4                T9choose = 0;
- 190   4            }
- 191   3            break;
- 192   3          case 11: // T9_9
- 193   3            if (isnum) {
- 194   4              string[cur] = '9';
- 195   4              ++cur;
- 196   4              break;
- 197   4            }
- 198   3            if (iscap)
- 199   3              T9 = "WXYZ";
- 200   3            else
- 201   3              T9 = "wxyz";
- 202   3            isinT9 = 1;
- 203   3            if (lastkey == 11) {
- 204   4              if (T9choose < 3)
- 205   4                ++T9choose;
- 206   4              else
- 207   4                T9choose = 0;
- 208   4            }
- 209   3            break;
- 210   3          case 12: // NUM
- 211   3            isnum = !isnum;
- 212   3            if (isinT9) {
- 213   4              isinT9 = 0;
- 214   4              string[cur] = ' ';
- 215   4            }
- 216   3            break;
- 217   3          case 13: //<-
- 218   3            if (isinT9) {
- 219   4              key = lastkey;
- 220   4              break;
- 221   4            }
- 222   3            if (cur != 0)
- 223   3              --cur;
- 224   3            break;
- 225   3          case 14: //->
- 226   3            if (isinT9) {
- 227   4              key = lastkey;
- 228   4              break;
+ 178   3            if (isnum) {
+ 179   4              pages->string[cur] = '7';
+ 180   4              ++cur;
+ 181   4              break;
+ 182   4            }
+ 183   3            if (iscap)
+ 184   3              T9 = "PQRS";
+ 185   3            else
+ 186   3              T9 = "pqrs";
+ 187   3            isinT9 = 1;
+ 188   3            if (lastkey == 9) {
+ 189   4              if (T9choose < 3)
+ 190   4                ++T9choose;
+ 191   4              else
+ 192   4                T9choose = 0;
+ 193   4            }
+ 194   3            break;
+ 195   3          case 10: // T9_8
+ 196   3            if (isnum) {
+ 197   4              pages->string[cur] = '8';
+ 198   4              ++cur;
+ 199   4              break;
+ 200   4            }
+ 201   3            if (iscap)
+ 202   3              T9 = "TUV ";
+ 203   3            else
+ 204   3              T9 = "tuv ";
+ 205   3            isinT9 = 1;
+ 206   3            if (lastkey == 10) {
+ 207   4              if (T9choose < 2)
+ 208   4                ++T9choose;
+ 209   4              else
+ 210   4                T9choose = 0;
+ 211   4            }
+ 212   3            break;
+ 213   3          case 11: // T9_9
+ 214   3            if (isnum) {
+ 215   4              pages->string[cur] = '9';
+ 216   4              ++cur;
+ 217   4              break;
+ 218   4            }
+ 219   3            if (iscap)
+ 220   3              T9 = "WXYZ";
+ 221   3            else
+ 222   3              T9 = "wxyz";
+ 223   3            isinT9 = 1;
+ 224   3            if (lastkey == 11) {
+ 225   4              if (T9choose < 3)
+ 226   4                ++T9choose;
+ 227   4              else
+ 228   4                T9choose = 0;
  229   4            }
- 230   3            if (cur != 15)
- 231   3              ++cur;
- 232   3            break;
- 233   3          case 15: // ×
- 234   3            if (isinT9)
- 235   3              isinT9 = 0;
- 236   3            string[cur] = ' ';
+ 230   3            break;
+ 231   3          case 12: // NUM
+ 232   3            isnum = !isnum;
+ 233   3            if (isinT9) {
+ 234   4              isinT9 = 0;
+ 235   4              pages->string[cur] = ' ';
+ 236   4            }
  237   3            break;
- 238   3          case 16: // ●
+ 238   3          case 13: //<-
  239   3            if (isinT9) {
- 240   4              ++cur;
-C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 00:39:27 PAGE 5   
+C51 COMPILER V9.59.0.0   MAIN                                                              01/05/2024 06:05:04 PAGE 5   
 
- 241   4              isinT9 = 0;
+ 240   4              key = lastkey;
+ 241   4              break;
  242   4            }
- 243   3            break;
- 244   3          }
- 245   2          if (lastkey != key)
- 246   2            T9choose = 0;
- 247   2        }
- 248   1      }
+ 243   3            if (cur != 0)
+ 244   3              --cur;
+ 245   3            break;
+ 246   3          case 14: //->
+ 247   3            if (isinT9) {
+ 248   4              key = lastkey;
+ 249   4              break;
+ 250   4            }
+ 251   3            if (cur != 15)
+ 252   3              ++cur;
+ 253   3            break;
+ 254   3          case 15: // ×
+ 255   3            if (isinT9)
+ 256   3              isinT9 = 0;
+ 257   3            pages->string[cur] = ' ';
+ 258   3            break;
+ 259   3          case 16: // ●
+ 260   3            if (isinT9) {
+ 261   4              ++cur;
+ 262   4              isinT9 = 0;
+ 263   4            }
+ 264   3            break;
+ 265   3          }
+ 266   2          if (lastkey != key)
+ 267   2            T9choose = 0;
+ 268   2        }
+ 269   1      }
+ 270          page *newpage(page *lastpage) {
+ 271   1        page *this = (page *)malloc(sizeof(page));
+ 272   1        (*this).last = lastpage; // same as this->last
+ 273   1        strcpy((*this).string, "                ");
+ 274   1        this->next = NULL;
+ 275   1        return this;
+ 276   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =   1079    ----
+   CODE SIZE        =   1407    ----
    CONSTANT SIZE    =    126    ----
-   XDATA SIZE       =   ----    ----
+   XDATA SIZE       =   ----      92
    PDATA SIZE       =   ----    ----
-   DATA SIZE        =   ----      24
+   DATA SIZE        =   ----      17
    IDATA SIZE       =   ----    ----
    BIT SIZE         =   ----       3
 END OF MODULE INFORMATION.
