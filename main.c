@@ -19,7 +19,7 @@ typedef struct page {
 page *newpage(page *lastpage);
 
 int main(void) {
-  xdata char pool
+   char xdata pool
       [MAXPAGENUM *
        sizeof(
            page)]; // 用於動態分配内存空間的池，MAXPAGENUM個page類型的大小，設置在擴展RAM
@@ -27,6 +27,7 @@ int main(void) {
   char lastkey = 0; // 上次的按键
   char key;         // 按键值
   char pagenum = 1; // 总页数
+  char pagetotal = 1;
   //  char tmp;                             // 临时变量
   char cur = 0;    // 第一行屏幕的cur
   char vircur = 0; // 第一行全文的cur
@@ -35,8 +36,7 @@ int main(void) {
   bool isinT9 = 0; // 是否在候选词状态
   // char string[17] = "                "; // 16个空格,第一行缓冲区
   page *pages = newpage(NULL); // 頭節點 or 鏈表初始化
-
-  char *T9; // T9候选字符串头
+  char *T9;                    // T9候选字符串头
   init_mempool(pool, sizeof(pool));
   while (1) { // 程序开始
     if (isinT9) {
@@ -48,9 +48,9 @@ int main(void) {
     setcur(0x40);
     printf("%s   %c%c%c %c %d/%d", T9, ' ' + (char)46 * isnum,
            ' ' + (char)53 * isnum, ' ' + (char)45 * isnum,
-           'a' - (char)iscap * 32, vircur / (char)16 + 1,
-           pagenum); // 显示第二行：候选字母 数字模式指示
-                     // 大小写指示 当前页/总页
+           'a' - (char)iscap * 32, pagenum,
+           pagetotal); // 显示第二行：候选字母 数字模式指示
+                       // 大小写指示 当前页/总页
     lastkey = key;
     setcur(0x00 + cur);
     key = getkey(); // 显示的时间窗口
@@ -60,7 +60,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '1';
         ++vircur;
-        ++cur;
         break;
       }
       if (lastkey == 1) {
@@ -77,7 +76,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '2';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -96,7 +94,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '3';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -115,7 +112,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '0';
         ++vircur;
-        ++cur;
         break;
       }
       break;
@@ -123,7 +119,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '4';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -142,7 +137,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '5';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -161,7 +155,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '6';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -188,7 +181,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '7';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -207,7 +199,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '8';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -226,7 +217,6 @@ int main(void) {
       if (isnum) {
         pages->string[cur] = '9';
         ++vircur;
-        ++cur;
         break;
       }
       if (iscap)
@@ -255,7 +245,6 @@ int main(void) {
       }
       if (vircur != 0) {
         --vircur;
-        --cur;
       }
       break;
     case 14: //->
@@ -263,9 +252,8 @@ int main(void) {
         key = lastkey;
         break;
       }
-      if (vircur < MAXPAGENUM * 16) {
+      if (vircur < MAXPAGENUM * 16 - 1) {
         ++vircur;
-        ++cur;
       }
       break;
     case 15: // ×
@@ -276,26 +264,27 @@ int main(void) {
     case 16: // ●
       if (isinT9) {
         ++vircur;
-        ++cur;
         isinT9 = 0;
       }
       break;
     }
     if (lastkey != key)
       T9choose = 0;
-    if (cur > 15) {
-      pages->next = newpage(pages);
-      pages = pages->next;++ pagenum;
-    }
-    if (cur < 0 && vircur != 0)
+    if ((vircur / 16 + 1) < pagenum)
       pages = pages->last;
+    pagenum = vircur / 16 + 1;
+    if (pagenum > pagetotal) {
+      ++pagetotal;
+      pages->next = newpage(pages);
+      pages = pages->next;
+    }
     cur = vircur % 16;
   }
 }
 page *newpage(page *lastpage) {
   page *this = (page *)malloc(sizeof(page));
   (*this).last = lastpage; // same as this->last
-  strcpy((*this).string, "                ");
+  strcpy(this->string, "                ");
   this->next = NULL;
   return this;
 }
