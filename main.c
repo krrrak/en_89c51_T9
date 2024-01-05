@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #define bool bit bdata
-#define MAXPAGENUM 4
+#define MAXPAGENUM 5 // 拉到内存池最大处往会两页会爆
 
 /*鏈表單元*/
 
@@ -19,7 +19,7 @@ typedef struct page {
 page *newpage(page *lastpage);
 
 int main(void) {
-   char xdata pool
+  char xdata pool
       [MAXPAGENUM *
        sizeof(
            page)]; // 用於動態分配内存空間的池，MAXPAGENUM個page類型的大小，設置在擴展RAM
@@ -28,6 +28,7 @@ int main(void) {
   char key;         // 按键值
   char pagenum = 1; // 总页数
   char pagetotal = 1;
+  page *pages;
   //  char tmp;                             // 临时变量
   char cur = 0;    // 第一行屏幕的cur
   char vircur = 0; // 第一行全文的cur
@@ -35,9 +36,11 @@ int main(void) {
   bool iscap = 0;  // 是否大写
   bool isinT9 = 0; // 是否在候选词状态
   // char string[17] = "                "; // 16个空格,第一行缓冲区
-  page *pages = newpage(NULL); // 頭節點 or 鏈表初始化
-  char *T9;                    // T9候选字符串头
+  char *T9; // T9候选字符串头
   init_mempool(pool, sizeof(pool));
+  pages = newpage(NULL); // 頭節點 aka 鏈表初始化
+
+start:
   while (1) { // 程序开始
     if (isinT9) {
       pages->string[cur] = T9[T9choose];
@@ -53,6 +56,7 @@ int main(void) {
                        // 大小写指示 当前页/总页
     lastkey = key;
     setcur(0x00 + cur);
+  keyboard:
     key = getkey(); // 显示的时间窗口
   switchbegin:
     switch (key) {
@@ -243,18 +247,14 @@ int main(void) {
         key = lastkey;
         break;
       }
-      if (vircur != 0) {
-        --vircur;
-      }
+      --vircur;
       break;
     case 14: //->
       if (isinT9) {
         key = lastkey;
         break;
       }
-      if (vircur < MAXPAGENUM * 16 - 1) {
-        ++vircur;
-      }
+      ++vircur;
       break;
     case 15: // ×
       if (isinT9)
@@ -270,11 +270,21 @@ int main(void) {
     }
     if (lastkey != key)
       T9choose = 0;
+    if (vircur < 0) {
+      vircur = 0;
+      goto keyboard;
+    }
+    if (vircur > (MAXPAGENUM * 16 - 1)) {
+      vircur = MAXPAGENUM * 16 - 1;
+      goto start;
+    }
     if ((vircur / 16 + 1) < pagenum)
       pages = pages->last;
+    if ((vircur / 16 + 1) > pagenum && (vircur / 16 + 1) <= pagetotal)
+      pages = pages->next;
     pagenum = vircur / 16 + 1;
     if (pagenum > pagetotal) {
-      ++pagetotal;
+      pagetotal = pagenum;
       pages->next = newpage(pages);
       pages = pages->next;
     }
